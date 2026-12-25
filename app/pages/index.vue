@@ -49,6 +49,8 @@ usePageSeo({
       </template>
     </LampStage>
 
+    <LampFamily class="pt-20 md:pt-28" :products />
+
     <section class="pt-20 md:pt-28" aria-labelledby="collection">
       <h2 id="collection" class="max-w-xl px-gutter text-title">
         Every lamp has a Yoruba or Hausa name, and most of them look like it.

@@ -21,4 +21,5 @@ Rules: no file over 200 lines, no abstraction before its second use, no comments
 
 ## Images per lamp
 4:5 portrait, 1080x1350 master. Views: `main-off`, `main-on`, `detail-on`, `room-on`.
-Widths 360, 640, 1080 in AVIF. Hero: `hero-on`/`hero-off` portrait plus landscape `hero-wide-*`.
+Widths 360, 640, 1080 in AVIF. Hero: `hero-on`/`hero-off` portrait plus landscape `hero-wide-*` at 640, 1080, 1920.
+Family: `family-wide-on` at 1080, 1920, 2880 from `studio/render_family.py`, which also writes the tap areas to `app/assets/family.json`.

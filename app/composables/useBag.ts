@@ -48,6 +48,10 @@ export function useBag() {
     open.value = true
   }
 
+  function addAll(slugs: string[]) {
+    slugs.forEach(slug => add(slug))
+  }
+
   function remove(slug: string) {
     bag.value.items = bag.value.items.filter(item => item.slug !== slug)
   }
@@ -56,5 +60,5 @@ export function useBag() {
     bag.value = emptyBag()
   }
 
-  return { bag, ready, open, count, restore, save, storageKey, add, setQuantity, remove, clear }
+  return { bag, ready, open, count, restore, save, storageKey, add, addAll, setQuantity, remove, clear }
 }

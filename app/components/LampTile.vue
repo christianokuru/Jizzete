@@ -30,8 +30,9 @@ const { product, big, view = 'main-on', daylight = 0, daylightWanted } = defineP
         <p class="mt-1 text-sm text-ash">
           {{ product.meaning }}
         </p>
-        <p class="mt-2 text-sm tabular-nums">
-          {{ formatNaira(product.price) }}<span v-if="!product.available" class="text-ash">, sold out</span>
+        <p class="mt-2 flex justify-between gap-2 text-sm tabular-nums">
+          <span>{{ formatNaira(product.price) }}<span v-if="!product.available" class="text-ash">, sold out</span></span>
+          <span class="text-ash"><span class="sr-only">Height </span>{{ lampHeight(product.dimensions) }}</span>
         </p>
       </div>
     </NuxtLink>

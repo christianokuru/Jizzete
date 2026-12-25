@@ -14,6 +14,8 @@ const manifestPath = `${root}app/assets/lamps.json`
 const heroSlug = 'gele'
 const portrait = [360, 640, 1080]
 const landscape = [640, 1080, 1920]
+/** The room with every lamp in it, from studio/render_family.py */
+const panorama = [1080, 1920, 2880]
 // 10-bit keeps the dark plaster gradients free of banding.
 const avif = { quality: 74, bitdepth: 10, chromaSubsampling: '4:4:4', effort: 5 }
 const hash = data => createHash('sha256').update(data).update(JSON.stringify([avif, portrait, landscape])).digest('hex').slice(0, 8)
@@ -60,7 +62,7 @@ async function writeWidths(source, name, widths) {
 }
 
 async function build({ slug, view, path }, source) {
-  await writeWidths(source, `${slug}-${view}`, view.startsWith('hero-wide') ? landscape : portrait)
+  await writeWidths(source, `${slug}-${view}`, view === 'wide-on' ? panorama : view.startsWith('hero-wide') ? landscape : portrait)
   if (view === 'main-on') {
     // WhatsApp, Instagram and Facebook previews do not read AVIF.
     await sharp(await widen(path, 1200 / 630, 0.5)).resize(1200, 630).jpeg({ quality: 82, mozjpeg: true }).toFile(`${output}/${slug}-share.jpg`)
@@ -81,7 +83,7 @@ await mkdir(output, { recursive: true })
 for (const [name, render] of [...renders].sort()) {
   const source = await readFile(render.path)
   const version = hash(source)
-  if (manifest[render.slug]?.[render.view] === version && existsSync(`${output}/${name}-640.avif`)) continue
+  if (manifest[render.slug]?.[render.view] === version && existsSync(`${output}/${name}-1080.avif`)) continue
   await build(render, source)
   const standIn = await buildLandscapeStandIn(render, renders)
   manifest[render.slug] = { ...manifest[render.slug], ...standIn, [render.view]: version }

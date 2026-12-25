@@ -11,8 +11,8 @@ if (!bySlug(route.params.slug)) {
 const product = computed(() => bySlug(route.params.slug)!)
 const pairs = computed(() => product.value.pairsWith.flatMap(slug => bySlug(slug) ?? []))
 const gallery = computed(() => ([
-  { view: 'detail-on', alt: `Close view of ${product.value.name}, lit` },
   { view: 'room-on', alt: `${product.value.name} lit in a room` },
+  { view: 'detail-on', alt: `Close view of ${product.value.name}, lit` },
 ] as const).filter(({ view }) => lampImage(product.value.slug, view)))
 
 const { add } = useBag()
@@ -32,51 +32,56 @@ useProductSchema(product)
 
 <template>
   <div>
-    <div class="product md:grid">
+    <div class="product flex flex-col md:grid">
       <LampStage :product sizes="(min-width: 768px) 58vw, 100vw" />
 
-      <div class="px-gutter pt-6 pb-14 md:sticky md:top-header md:row-span-2 md:max-w-[42rem] md:self-start md:py-8 lg:py-14">
-        <h1 class="text-display">
-          {{ product.name }}
-        </h1>
-        <p class="mt-2 font-display text-name text-ash italic">
-          {{ product.meaning }}
-        </p>
-        <p class="mt-6 max-w-[34rem]">
-          {{ product.description }}
-        </p>
-
-        <p class="mt-8 text-name tabular-nums">
-          {{ formatNaira(product.price) }}
-        </p>
-        <template v-if="product.available">
-          <p class="mt-2 max-w-[34rem] text-sm text-ash">
-            Made to order after you confirm. We agree the delivery fee and lead time with you on WhatsApp before you pay.
+      <!-- On phones the pictures sit between the price and the details; on wide screens this is one sticky column. -->
+      <div class="contents md:sticky md:top-header md:row-span-2 md:block md:max-w-[42rem] md:self-start md:px-gutter md:py-8 lg:py-14">
+        <div class="px-gutter pt-6 pb-8 md:p-0">
+          <h1 class="text-display">
+            {{ product.name }}
+          </h1>
+          <p class="mt-2 font-display text-name text-ash italic">
+            {{ product.meaning }}
           </p>
-          <NuxtLink to="/delivery" class="inline-flex min-h-11 items-center text-sm text-link">How delivery and payment work</NuxtLink>
-          <div class="mt-3 flex items-center gap-3">
-            <QuantityStepper v-model="quantity" :label="product.name" />
-            <UButton class="hidden grow md:inline-flex" label="Add to bag" @click="add(product.slug, quantity)" />
-          </div>
-        </template>
-        <p v-else class="mt-2 max-w-[34rem] text-ash">
-          Sold out for now. Ask us when we can make it again.
-        </p>
-        <UButton :to="askLink" external variant="outline" block class="mt-3" label="Ask about this lamp" />
-        <ArLink :key="product.slug" :slug="product.slug" :name="product.name" class="mt-3" />
+          <p class="mt-5 text-name tabular-nums">
+            {{ formatNaira(product.price) }}<span v-if="!product.available" class="text-ash">, sold out for now</span>
+          </p>
+          <p class="mt-5 max-w-[34rem]">
+            {{ product.description }}
+          </p>
+        </div>
 
-        <LampSpecs class="mt-10" :product />
-        <p class="mt-6 max-w-[34rem]">
-          Need another size or finish, or more than {{ maxQuantity }}?
-          <NuxtLink :to="{ path: '/studio', query: { lamp: product.slug } }" class="-my-2.5 inline-block py-2.5 text-link">Ask the studio</NuxtLink>
-        </p>
-        <p class="mt-4 max-w-[34rem] text-sm text-ash">
-          The pictures are 3D renders of our own design, not photographs.
-        </p>
+        <div class="order-1 px-gutter pt-8 pb-14 md:p-0">
+          <template v-if="product.available">
+            <p class="max-w-[34rem] text-sm text-ash md:mt-6">
+              Made to order after you confirm. We agree the delivery fee and lead time with you on WhatsApp before you pay.
+            </p>
+            <NuxtLink to="/delivery" class="inline-flex min-h-11 items-center text-sm text-link">How delivery and payment work</NuxtLink>
+            <div class="mt-3 flex items-center gap-3">
+              <QuantityStepper v-model="quantity" :label="product.name" />
+              <UButton class="hidden grow md:inline-flex" label="Add to bag" @click="add(product.slug, quantity)" />
+            </div>
+          </template>
+          <p v-else class="max-w-[34rem] text-ash md:mt-6">
+            Ask us when we can make it again.
+          </p>
+          <UButton :to="askLink" external variant="outline" block class="mt-3" label="Ask about this lamp" />
+          <ArLink :key="product.slug" :slug="product.slug" :name="product.name" class="mt-3" />
+
+          <LampSpecs class="mt-10" :product />
+          <p class="mt-6 max-w-[34rem]">
+            Need another size or finish, or more than {{ maxQuantity }}?
+            <NuxtLink :to="{ path: '/studio', query: { lamp: product.slug } }" class="-my-2.5 inline-block py-2.5 text-link">Ask the studio</NuxtLink>
+          </p>
+          <p class="mt-4 max-w-[34rem] text-sm text-ash">
+            The pictures are 3D renders of our own design, not photographs.
+          </p>
+        </div>
       </div>
 
-      <div v-if="gallery.length" class="grid gap-0.5 md:mt-0.5" :class="{ 'md:grid-cols-2': gallery.length > 1 }">
-        <LampImage v-for="{ view, alt } in gallery" :key="view" class="aspect-4/5" :slug="product.slug" :view :wall="product.wall" :alt sizes="(min-width: 768px) 58vw, 100vw" />
+      <div v-if="gallery.length" class="flex snap-x snap-mandatory gap-0.5 overflow-x-auto md:mt-0.5 md:grid md:overflow-visible" :class="{ 'md:grid-cols-2': gallery.length > 1 }">
+        <LampImage v-for="{ view, alt } in gallery" :key="view" class="aspect-4/5 w-[88%] shrink-0 snap-start md:w-auto" :slug="product.slug" :view :wall="product.wall" :alt sizes="(min-width: 768px) 29vw, 88vw" />
       </div>
     </div>
 

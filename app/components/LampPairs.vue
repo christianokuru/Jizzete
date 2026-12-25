@@ -2,8 +2,11 @@
 import type { Product } from '#shared/types/product'
 import { formatNaira } from '#shared/utils/money'
 
-defineProps<{ products: Product[] }>()
-const { add } = useBag()
+const { products } = defineProps<{ products: Product[] }>()
+const { add, addAll } = useBag()
+
+const available = computed(() => products.filter(product => product.available))
+const total = computed(() => available.value.reduce((sum, product) => sum + product.price, 0))
 </script>
 
 <template>
@@ -31,5 +34,13 @@ const { add } = useBag()
         </div>
       </li>
     </ul>
+    <div v-if="available.length > 1" class="px-gutter pt-8 md:pt-10">
+      <UButton
+        variant="outline"
+        class="w-full sm:w-auto"
+        :label="`Add ${available.length === 2 ? 'both' : `all ${available.length}`} for ${formatNaira(total)}`"
+        @click="addAll(available.map(product => product.slug))"
+      />
+    </div>
   </section>
 </template>
