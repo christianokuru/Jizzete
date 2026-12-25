@@ -1,0 +1,12 @@
+node_modules
+.nuxt
+.output
+.data
+.wrangler
+.env
+.dev.vars
+dist
+*.log
+studio/.cache
+studio/.out
+__pycache__
