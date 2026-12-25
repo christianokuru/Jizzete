@@ -10,6 +10,7 @@ from lib.materials import glow, textured
 
 WALL = "#b09a7e"
 HEIGHT = 0.60
+WALL_GLOW = 0  # its own light already grazes the wall
 DUSK, HALO = 0.2, 0.0
 CENTER = (0.0, 0.88, 0.80)
 VIEWS = {

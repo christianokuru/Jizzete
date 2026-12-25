@@ -10,6 +10,7 @@ from .materials import textured
 
 WALL_Y = 0.3
 SIDEBOARD_TOP = 0.68
+SPILL_Y = 0.12
 
 # Per lamp type: where the lamp stands, then what the camera looks at, from how far and at what angle.
 SETTINGS = {
@@ -57,14 +58,17 @@ def daylight():
     stage.area("bounce", (3.4, -3.6, 2.2), (0, 0, 0.8), 3.0, 40, (0.86, 0.91, 1.0))
 
 
-def move_in(build, location, height):
+def move_in(lamp, location):
     """Build the lamp, then shift everything it made to its place in the room.
 
-    The spill light stands in for the bounced light a real lamp gives a room and renders cleanly.
+    The spill light stands in for the light a real lamp throws on the wall and renders cleanly. It sits behind the
+    lamp: in front, it bleaches the shade and hides the true colour of the finish. A lamp that shines only forward sets a lower WALL_GLOW.
     """
     before = set(bpy.data.objects)
-    build()
-    spill = stage.lamp_light("spill", (0, -0.12, height * 0.75), 7 * max(1, height * 1.5), size=0.12)
+    lamp.build()
+    height = lamp.HEIGHT
+    power = 4 * max(1, height * 1.5) * getattr(lamp, "WALL_GLOW", 1)
+    spill = stage.lamp_light("spill", (0, SPILL_Y, height * 0.75), power, size=0.08)
     spill.visible_camera = False
     for obj in set(bpy.data.objects) - before:
         if obj.parent is None:
@@ -75,4 +79,4 @@ def furnish(kind, lamp):
     shell(lamp.WALL)
     daylight()
     FURNISH[kind]()
-    move_in(lamp.build, SETTINGS[kind]["lamp"], lamp.HEIGHT)
+    move_in(lamp, SETTINGS[kind]["lamp"])

@@ -6,6 +6,7 @@ from lib.materials import glow, textured
 
 WALL = "#7a4a36"
 HEIGHT = 1.95
+WALL_GLOW = 0.35
 VIEWS = {
     "main": {"fill": 0.64},
     "detail": {"fill": 1.75, "center": (0.32, 0, 0.55), "azimuth": -24, "elevation": 12, "fstop": 5.6},

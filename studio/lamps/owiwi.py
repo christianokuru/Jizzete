@@ -10,6 +10,7 @@ from lib.stage import lamp_light
 
 WALL = "#46535c"
 HEIGHT = 0.29
+WALL_GLOW = 0.25
 DUSK, HALO = 0.22, 1.7
 VIEWS = {
     "main": {"fill": 0.65},

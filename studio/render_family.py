@@ -31,7 +31,7 @@ WALL = "#6d5442"
 SIZE = (2880, 900)
 HEIGHT = 2.62
 # Twelve lamps light one wall, so the camera closes down to keep their shades from burning out.
-EXPOSURE = -0.95
+EXPOSURE = -0.6
 
 
 def furnish():
@@ -50,7 +50,7 @@ def build_lamps():
     for slug, position in POSITIONS.items():
         before = set(bpy.data.objects)
         lamp = importlib.import_module(f"lamps.{slug}")
-        room.move_in(lamp.build, position, lamp.HEIGHT)
+        room.move_in(lamp, position)
         objects[slug] = [obj for obj in set(bpy.data.objects) - before if obj.type in {"MESH", "CURVE"}]
         if slug == "eko":
             for light in stand_ins:
