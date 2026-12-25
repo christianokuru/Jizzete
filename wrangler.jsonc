@@ -5,6 +5,10 @@
   "compatibility_flags": ["nodejs_compat"],
   // `nuxt build` adds main and writes the result to .output/server/wrangler.json, which wrangler then uses.
   "assets": { "directory": ".output/public", "binding": "ASSETS" },
+  "workers_dev": true,
+  "preview_urls": false,
+  // Change this when the shop gets its own domain.
+  "vars": { "NUXT_PUBLIC_SITE_URL": "https://jizzete.okuruchristian.workers.dev" },
   "observability": { "enabled": true },
   // Runs next to Neon in London; the cache below still answers in the visitor's own city.
   "placement": { "region": "aws:eu-west-2" },

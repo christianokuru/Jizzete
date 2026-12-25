@@ -4,7 +4,7 @@ Reference images are inspiration only: keep the idea, change the object.
 
 | slug | name | meaning | type | form | wall | height |
 |---|---|---|---|---|---|---|
-| gele | Gele | The head-wrap | table | walnut band tied around a column of light (done, the quality bar) | #8f7f6c | 0.52 |
+| gele | Gele | The head-wrap | table | walnut band tied around a column of light (done, the quality bar) | #8f7f6c | 0.47 |
 | fitila | Fitila | The oil lamp (Hausa) | table | ref 1: C-arm in pale wood, stacked domes above a bowl holding a glowing pearl | #5a4a44 | 0.44 |
 | igbin | Ìgbín | The snail (Yoruba) | table | ref 3: ribbed translucent shell winding out of a dark four-footed cradle | #7d6f60 | 0.40 |
 | opo | Òpó | The pillar (Yoruba) | table | ref 4: raked fluted column of light growing out of a printed base with openings | #56584a | 0.55 |

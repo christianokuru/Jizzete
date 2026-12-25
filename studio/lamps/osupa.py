@@ -2,7 +2,7 @@
 import math
 
 from lib.geometry import surface, tube
-from lib.materials import glow, plain, textured
+from lib.materials import glow, textured
 
 WALL = "#7a4a36"
 HEIGHT = 1.95
@@ -56,6 +56,7 @@ def build():
     surface("crescent", crescent, 160, 700, oak, close_u=True)
     surface("stone", stone, 256, 128, textured("stone", "granular_concrete", scale=(1.6, 1.6, 1.6), tint="#2b2725",
                                               repaint=True, coords="Object", roughness=0.6), close_u=True)
-    line = [trough(0.025 + 0.95 * step / 160, -0.80, -0.007 - 0.009 * spine(0.025 + 0.95 * step / 160)[1]) for step in range(161)]
+    along = [0.025 + 0.95 * step / 160 for step in range(161)]
+    line = [trough(v, -0.80, -0.007 - 0.009 * spine(v)[1]) for v in along]
     tube("led", line, 0.0055, glow("ribbon", 3800, 14), samples=900,
          radius_fn=lambda t: 0.25 + 0.75 * math.sin(math.pi * t) ** 0.5)
