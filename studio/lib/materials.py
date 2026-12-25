@@ -77,6 +77,23 @@ def textured(name, slug, scale=(1, 1, 1), rotation=(0, 0, 0), tint="#ffffff", ti
     return material
 
 
+def layered(material, pitch=0.0024, strength=0.25):
+    """Add the fine horizontal lines a clay or resin printer leaves, `pitch` metres apart."""
+    nodes, links = material.node_tree.nodes, material.node_tree.links
+    bsdf = nodes["Principled BSDF"]
+    coords, wave, bump = (nodes.new(f"ShaderNode{kind}") for kind in ("TexCoord", "TexWave", "Bump"))
+    wave.bands_direction = "Z"
+    # A wave texture runs 20 radians per unit of scale.
+    wave.inputs["Scale"].default_value = 6.2832 / (20 * pitch)
+    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = strength, pitch * 0.3
+    links.new(coords.outputs["Object"], wave.inputs["Vector"])
+    links.new(wave.outputs["Fac"], bump.inputs["Height"])
+    if bsdf.inputs["Normal"].links:
+        links.new(bsdf.inputs["Normal"].links[0].from_socket, bump.inputs["Normal"])
+    links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    return material
+
+
 def plain(name, color, roughness=0.5, metallic=0.0, coat=0.0, sheen=0.0):
     material, _, _, bsdf = _new(name)
     bsdf.inputs["Base Color"].default_value = hex_rgba(color)

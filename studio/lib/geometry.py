@@ -25,13 +25,19 @@ def mesh_object(name, vertices, faces, uvs=None, material=None, smooth=True):
 
 def surface(name, fn, nu=200, nv=80, material=None, close_u=False, thickness=0.0, bevel=0.0):
     """Grid surface from fn(u, v) -> (x, y, z), u and v in 0..1. UVs are (u, v)."""
+    points = [[fn(i / nu, j / nv) for j in range(nv + 1)] for i in range(nu + 1)]
+    return grid(name, points, material, close_u, thickness, bevel)
+
+
+def grid(name, points, material=None, close_u=False, thickness=0.0, bevel=0.0):
+    """Surface from ready-made rows of points, shape (nu + 1, nv + 1, 3). Fast for numpy-built forms."""
     # A closed seam keeps its duplicate column so the texture does not smear across it.
-    points = [fn(i / nu, j / nv) for i in range(nu + 1) for j in range(nv + 1)]
+    nu, nv = len(points) - 1, len(points[0]) - 1
     uvs = [(i / nu, j / nv) for i in range(nu + 1) for j in range(nv + 1)]
     row = nv + 1
     faces = [(i * row + j, (i + 1) * row + j, (i + 1) * row + j + 1, i * row + j + 1)
              for i in range(nu) for j in range(nv)]
-    obj = mesh_object(name, points, faces, uvs, material)
+    obj = mesh_object(name, [point for line in points for point in line], faces, uvs, material)
     if close_u:
         modifier = obj.modifiers.new("seam", "WELD")
         modifier.merge_threshold = 1e-5

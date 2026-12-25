@@ -1,0 +1,39 @@
+{
+  "gele": {
+    "detail-on": "04caf2c1",
+    "hero-wide-off": "5565a0a9",
+    "main-off": "5565a0a9",
+    "hero-wide-on": "e3d35e71",
+    "main-on": "e3d35e71"
+  },
+  "igbin": {
+    "main-off": "a97b1b9a",
+    "main-on": "9649d25d",
+    "detail-on": "c622ef5c"
+  },
+  "ikoko": {
+    "detail-on": "471adfab",
+    "main-off": "923f8fdd",
+    "main-on": "57593874"
+  },
+  "owiwi": {
+    "main-off": "64411a66",
+    "main-on": "df548d9f",
+    "detail-on": "4a23bd9c"
+  },
+  "fitila": {
+    "detail-on": "3fcad28c",
+    "main-off": "54af63a2",
+    "main-on": "0f4e5035"
+  },
+  "opo": {
+    "detail-on": "8a6c34fb",
+    "main-off": "f724494c",
+    "main-on": "9cd034dd"
+  },
+  "eko": {
+    "detail-on": "d25f798e",
+    "main-off": "3125fb3d",
+    "main-on": "cb8deebb"
+  }
+}

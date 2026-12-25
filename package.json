@@ -15,7 +15,6 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@nuxt/fonts": "^1.2.2",
     "@nuxt/ui": "^4.13.3",
     "@vite-pwa/nuxt": "^2.0.5",
     "drizzle-orm": "^0.45.4",

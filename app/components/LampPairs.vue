@@ -1,0 +1,35 @@
+<script setup lang="ts">
+import type { Product } from '#shared/types/product'
+import { formatNaira } from '#shared/utils/money'
+
+defineProps<{ products: Product[] }>()
+const { add } = useBag()
+</script>
+
+<template>
+  <section aria-labelledby="pairs">
+    <h2 id="pairs" class="px-gutter text-title">
+      Looks right beside it
+    </h2>
+    <ul class="mt-6 grid gap-0.5 md:mt-10 md:grid-cols-3">
+      <li v-for="product in products" :key="product.slug" class="grid grid-cols-[38%_1fr] md:grid-cols-1">
+        <NuxtLink :to="`/lamps/${product.slug}`" tabindex="-1" aria-hidden="true">
+          <LampImage class="aspect-4/5 h-full" :slug="product.slug" view="main-on" :wall="product.wall" alt="" sizes="(min-width: 768px) 33vw, 38vw" />
+        </NuxtLink>
+        <div class="flex flex-col items-start p-5">
+          <h3 class="text-name">
+            <NuxtLink :to="`/lamps/${product.slug}`" class="hover:underline">{{ product.name }}</NuxtLink>
+          </h3>
+          <p class="mt-1 text-sm text-ash">
+            {{ product.summary }}
+          </p>
+          <div class="mt-auto flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-4">
+            <span class="tabular-nums">{{ formatNaira(product.price) }}</span>
+            <UButton v-if="product.available" variant="outline" class="min-h-11 px-4 py-2" label="Add" :aria-label="`Add ${product.name} to your bag`" @click="add(product.slug)" />
+            <span v-else class="text-sm text-ash">Sold out</span>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+</template>
