@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jizzete",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // `nuxt build` adds main and writes the result to .output/server/wrangler.json, which wrangler then uses.
+  "assets": { "directory": ".output/public", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Runs next to Neon in London; the cache below still answers in the visitor's own city.
+  "placement": { "region": "aws:eu-west-2" },
+  "cache": { "enabled": true },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "04ad3f5e5bbf47f3a9e0330eaff8eb09",
+      "localConnectionString": "postgres://jizzete:local@localhost:5432/jizzete"
+    }
+  ],
+  "ratelimits": [
+    { "name": "ORDER_LIMITER", "namespace_id": "4801", "simple": { "limit": 20, "period": 60 } }
+  ]
+}
