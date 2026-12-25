@@ -11,7 +11,7 @@ from lib.stage import lamp_light
 
 WALL = "#a08b73"
 HEIGHT = 0.42
-DUSK, HALO = 0.18, 1.4
+DUSK, HALO = 0.24, 1.4
 VIEWS = {
     "main": {"center": (-0.018, 0, 0.21)},
     "detail": {"fill": 1.5, "center": (-0.050, -0.03, 0.285), "azimuth": -10, "elevation": 12, "fstop": 5.6},
@@ -27,7 +27,7 @@ TORSO = [(0.052, 0, 0.044, 0.044), (0.075, 0, 0.115, 0.036), (0.060, 0, 0.196, 0
 SHOULDERS = [(0.044, -0.056, 0.226, 0.019), (0.050, 0, 0.234, 0.026), (0.044, 0.056, 0.226, 0.019)]
 NEAR_LEG = [(0.050, -0.030, 0.044, 0.038), (-0.010, -0.044, 0.110, 0.030), (-0.060, -0.050, 0.150, 0.023),
             (-0.070, -0.048, 0.085, 0.019), (-0.076, -0.046, 0.024, 0.014)]
-NEAR_FOOT = [(-0.070, -0.046, 0.018, 0.015), (-0.100, -0.048, 0.014, 0.012), (-0.134, -0.050, 0.009, 0.008)]
+NEAR_FOOT = [(-0.070, -0.046, 0.013, 0.016), (-0.100, -0.048, 0.009, 0.013), (-0.132, -0.050, 0.005, 0.009)]
 FAR_LEG = [(0.050, 0.030, 0.042, 0.038), (-0.020, 0.074, 0.042, 0.030), (-0.074, 0.080, 0.032, 0.024),
            (-0.046, 0.030, 0.022, 0.018), (-0.004, -0.020, 0.018, 0.014), (0.016, -0.048, 0.012, 0.009)]
 NEAR_ARM = [(0.044, -0.058, 0.224, 0.019), (0.026, -0.086, 0.170, 0.0155), (-0.016, -0.086, 0.158, 0.013),
@@ -42,7 +42,7 @@ def poet(x, y, z):
     field = smooth_union(tapered_path(x, y, z, TORSO, 60), tapered_path(x, y, z, SHOULDERS, 8), 0.034)
     for limb, blend in ((NEAR_LEG, 0.022), (FAR_LEG, 0.022), (NEAR_FOOT, 0.012), (NEAR_ARM, 0.010), (FAR_ARM, 0.010),
                         (THUMB, 0.005)):
-        field = smooth_union(field, tapered_path(x, y, z, limb, 24), blend)
+        field = smooth_union(field, tapered_path(x, y, z, limb, 48), blend)
     return smooth_subtract(field, z - 0.0015, 0.006)
 
 
@@ -70,13 +70,14 @@ def build():
     bronze = textured("bronze", "clay_plaster", scale=(4, 4, 4), tint="#4a3022", repaint=True, coords="Object",
                       bump=0.25, roughness=0.42)
     bronze.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.75
-    sdf_mesh("poet", poet, ((-0.17, -0.16, -0.002), (0.17, 0.16, 0.33)), 0.0019, bronze)
+    sdf_mesh("poet", poet, ((-0.17, -0.16, -0.002), (0.17, 0.16, 0.33)), 0.0016, bronze)
     book(plain("cloth", "#7a2f22", 0.7))
-    collar = lathe("collar", [(0.0125, 0), (0.0155, 0.001), (0.0165, 0.004), (0.0155, 0.007), (0.012, 0.008)], material=brass())
+    collar = lathe("collar", [(0.0125, 0), (0.0155, 0.001), (0.0165, 0.004), (0.0155, 0.007), (0.012, 0.008)],
+                   material=brass())
     collar.location, collar.rotation_euler = turned((-0.0035, 0, 0.302)), Euler((0, math.radians(-15), FACING))
     moon = turned(MOON)
     sphere("moon", moon, 0.057, shade("moon", "#fbf3e2", translucency=0.55, roughness=0.4, veins=0.12))
-    sphere("core", (moon[0], moon[1], moon[2] - 0.022), 0.016, glow("core", 3300, 42))
+    sphere("core", (moon[0], moon[1], moon[2] - 0.022), 0.016, glow("core", 3300, 34))
     lamp_light("moonlight", moon, 0.25, size=0.05)
     tube("cable", [(0.09, 0.05, 0.012), (0.16, 0.10, 0.004), (0.28, 0.12, 0.003), (0.6, 0.26, 0.003)], 0.0025,
          plain("cable", "#15110e", 0.6))

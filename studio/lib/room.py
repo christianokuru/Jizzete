@@ -13,10 +13,10 @@ SIDEBOARD_TOP = 0.68
 
 # Per lamp type: where the lamp stands, then what the camera looks at, from how far and at what angle.
 SETTINGS = {
-    "table": {"lamp": (-0.12, 0.0, SIDEBOARD_TOP), "target": (-0.02, 0, 0.86), "distance": 3.3, "azimuth": -14, "elevation": 7},
+    "table": {"lamp": (-0.12, 0.0, SIDEBOARD_TOP), "target": (-0.02, 0, 0.9), "distance": 2.3, "azimuth": -14, "elevation": 7},
     "floor": {"lamp": (0.42, -0.1, 0), "target": (-0.05, -0.2, 0.98), "distance": 5.6, "azimuth": -8, "elevation": 4},
-    "pendant": {"lamp": (0, -0.75, 1.25), "target": (0, -0.5, 1.05), "distance": 5.2, "azimuth": -10, "elevation": 4},
-    "wall": {"lamp": (0, 0, 1.15), "target": (0, 0, 1.05), "distance": 4.4, "azimuth": -16, "elevation": 4},
+    "pendant": {"lamp": (0, -0.75, 0.9), "target": (0, -0.5, 1.05), "distance": 5.2, "azimuth": -10, "elevation": 4},
+    "wall": {"lamp": (0, -0.6, 0.55), "target": (0.05, 0, 1.12), "distance": 3.4, "azimuth": -16, "elevation": 4},
 }
 
 
@@ -34,7 +34,7 @@ def sideboard():
     place("modern_wooden_cabinet", (0.28, 0, 0))
     place("ceramic_vase_04", (0.44, 0.04, SIDEBOARD_TOP), 0.6, 0.72)
     place("wooden_bowl_01", (0.82, -0.03, SIDEBOARD_TOP), 0.4, 0.8)
-    place("potted_plant_02", (-1.28, -0.12, 0), 0.8, 1.15)
+    place("potted_plant_02", (1.78, -0.1, 0), 0.8, 1.3)
 
 
 def reading_corner():
@@ -57,10 +57,15 @@ def daylight():
     stage.area("bounce", (3.4, -3.6, 2.2), (0, 0, 0.8), 3.0, 40, (0.86, 0.91, 1.0))
 
 
-def move_in(build, location):
-    """Build the lamp, then shift everything it made to its place in the room."""
+def move_in(build, location, height):
+    """Build the lamp, then shift everything it made to its place in the room.
+
+    The spill light stands in for the bounced light a real lamp gives a room and renders cleanly.
+    """
     before = set(bpy.data.objects)
     build()
+    spill = stage.lamp_light("spill", (0, -0.12, height * 0.75), 7 * max(1, height * 1.5), size=0.12)
+    spill.visible_camera = False
     for obj in set(bpy.data.objects) - before:
         if obj.parent is None:
             obj.location = [a + b for a, b in zip(obj.location, location)]
@@ -70,4 +75,4 @@ def furnish(kind, lamp):
     shell(lamp.WALL)
     daylight()
     FURNISH[kind]()
-    move_in(lamp.build, SETTINGS[kind]["lamp"])
+    move_in(lamp.build, SETTINGS[kind]["lamp"], lamp.HEIGHT)

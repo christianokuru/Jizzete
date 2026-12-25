@@ -31,7 +31,8 @@ def arc(center, radius, start, end, steps=10):
 
 def disc(name, radius, low, high, edge, material):
     """Turned disc with softened edges."""
-    profile = [(0, low), *arc((radius - edge, low + edge), edge, -90, 0), *arc((radius - edge, high - edge), edge, 0, 90), (0, high)]
+    rim = arc((radius - edge, low + edge), edge, -90, 0) + arc((radius - edge, high - edge), edge, 0, 90)
+    profile = [(0, low), *rim, (0, high)]
     return lathe(name, profile, material=material, spline=False)
 
 
@@ -67,7 +68,8 @@ def dish(material, rings=110, sides=320):
     spread, turn = np.meshgrid(np.linspace(0, 1, rings + 1), np.linspace(0, math.tau, sides + 1))
     away = np.abs((turn - math.radians(214) + math.pi) % math.tau - math.pi)
     lift = spread**3
-    radius = 0.074 * spread * (1 + lift * (0.30 * np.exp(-((away / 0.24) ** 2)) - 0.10 * np.exp(-(((away - 0.62) / 0.30) ** 2))))
+    spout, pinch = np.exp(-((away / 0.24) ** 2)), np.exp(-(((away - 0.62) / 0.30) ** 2))
+    radius = 0.074 * spread * (1 + lift * (0.30 * spout - 0.10 * pinch))
     height = 0.066 + 0.031 * spread**2.2 - 0.005 * lift * np.exp(-((away / 0.3) ** 2))
     x, y = radius * np.cos(turn), radius * np.sin(turn)
     blows = np.random.default_rng(4).uniform(-0.09, 0.09, (330, 2))

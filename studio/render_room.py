@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from lib import output, room, stage  # noqa: E402
 
 KIND = {"osupa": "floor", "okun": "pendant", "eko": "wall"}
-HERO = {"target": (-0.52, 0, 1.0), "distance": 2.9, "azimuth": 0, "elevation": 4}
+HERO = {"target": (-0.33, 0, 0.9), "distance": 1.55, "azimuth": 0, "elevation": 4}
 
 
 def main():
@@ -36,7 +36,7 @@ def main():
     out = ROOT / ".out" / ("draft" if args.draft else "final")
     for state in ("off", "on") if args.hero else ("on",):
         started = time.time()
-        stage.switch(state == "on", 0.16)
+        stage.switch(state == "on", 0.2)
         path = out / f"{args.slug}-{'hero-wide' if args.hero else 'room'}-{state}.png"
         output.render(path, **quality)
         print(f"{path} {time.time() - started:.0f}s", flush=True)

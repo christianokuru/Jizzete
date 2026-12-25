@@ -28,9 +28,14 @@ def smoothstep(value):
     return value * value * (3 - 2 * value)
 
 
+def growth(u):
+    """Wall height the shell would reach if it never opened: shallow heart, tall crest."""
+    return 0.09 + 0.12 * smoothstep(u / 0.8)
+
+
 def depth(u):
-    """Wall height along the coil: shallow heart, tall crest, low lip at the mouth."""
-    return 0.09 + 0.12 * smoothstep(u / 0.8) - 0.15 * smoothstep((u - 0.76) / 0.24)
+    """Actual wall height, dropping to a low lip at the mouth."""
+    return growth(u) - 0.15 * smoothstep((u - 0.76) / 0.24)
 
 
 def profile(climb):
@@ -46,21 +51,23 @@ def shell(u, v):
     angle = MOUTH + (1 - u) * TURNS * math.tau
     wall = depth(u)
     z = wall * v
-    from_rim = (1 - v) * wall * 1.25
-    rib = RIB_DEPTH * smoothstep((from_rim - 0.004) / 0.005) * math.sin(math.tau * from_rim / RIB_PITCH)
+    from_rim = (1 - v) * growth(u) * 1.25
+    fade = smoothstep((from_rim - 0.004) / 0.005) * smoothstep((z - 0.011) / 0.012)
+    rib = RIB_DEPTH * wall / growth(u) * fade * math.sin(math.tau * from_rim / RIB_PITCH)
     radius = spiral(u) * profile(z / CREST) + rib
     return CENTER + np.array([radius * math.cos(angle), radius * math.sin(angle), z]) @ AXES
 
 
 def channel(u, v):
-    """Floor between one whorl and the next."""
+    """Floor between one whorl and the next, running on under the lip into the wood."""
+    u *= 1.035
     inner = shell(u - 1 / TURNS, 0.05) if u * TURNS > 1 else CENTER + 0.004 * AXES[2]
     return shell(u, 0.05) * (1 - v) + inner * v
 
 
 def light_strip(u, v):
     """LED ribbon coiled under the channel, stopping short of the mouth."""
-    return channel(0.84 * u, 0.15 + 0.7 * v) - 0.009 * AXES[2]
+    return channel(0.81 * u, 0.15 + 0.7 * v) - 0.009 * AXES[2]
 
 
 def shell_body(x, y, z):
@@ -84,15 +91,18 @@ def cradle(x, y, z):
         arch = (np.sqrt((across / 0.045) ** 2 + (z / 0.052) ** 2) - 1) * 0.045
         solid = smooth_subtract(solid, arch, 0.006)
     rim_plane = z - (0.151 - 0.30 * x + 0.10 * y)
-    solid = np.maximum(-smooth_union(-solid, -rim_plane, 0.004), -z)
+    solid = -smooth_union(-solid, -rim_plane, 0.004)
+    solid = -smooth_union(-solid, z, 0.003)
     return smooth_subtract(solid, body - 0.0025, 0.002)
 
 
 def build():
     ebony = textured("ebony", "ash_veneer", scale=(2.2, 2.2, 2.2), tint="#2c241f", repaint=True,
                      coords="Object", bump=0.5, roughness=0.42, coat=0.15)
-    sdf_mesh("cradle", cradle, ((-0.2, -0.16, -0.004), (0.2, 0.2, 0.24)), 0.0018, ebony)
+    stand = sdf_mesh("cradle", cradle, ((-0.15, -0.15, -0.004), (0.17, 0.17, 0.21)), 0.0014, ebony)
+    fair = stand.modifiers.new("fair", "SMOOTH")
+    fair.factor, fair.iterations = 0.5, 12
     skin = shade("shell", "#fff7ea", translucency=0.55, roughness=0.38)
     surface("shell", shell, 480, 560, skin, thickness=0.0036, bevel=0.0016)
     surface("channel", channel, 300, 8, skin, thickness=0.002)
-    surface("light", light_strip, 300, 8, glow("ribbon", 3300, 20))
+    surface("light", light_strip, 300, 8, glow("ribbon", 3300, 24))

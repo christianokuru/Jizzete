@@ -19,6 +19,7 @@ VIEWS = {
 
 PLASTER_WALL = HEIGHT * 1.5
 DROPS = [(0.055, 0.093, 0.014), (-0.060, -0.118, 0.0)]  # x, z, head start of the older ripple
+BLEND = 0.036  # how early the two ripples start to feel each other
 ISLES, SHORES = [0.034, 0.071], [0.110, 0.147, 0.186]
 LIPS = ISLES + SHORES
 TUCK, THICK, STEP = 0.016, 0.0052, 0.0115
@@ -27,8 +28,8 @@ TURN = np.linspace(0, math.tau, 721)
 
 def travel(x, z):
     """How far the water has rippled at a point: circles near each drop, one shared outline further out."""
-    near = sum(np.exp(-(np.hypot(x - dx, z - dz) - lead) / 0.030) for dx, dz, lead in DROPS)
-    return -0.030 * np.log(near)
+    near = sum(np.exp(-(np.hypot(x - dx, z - dz) - lead) / BLEND) for dx, dz, lead in DROPS)
+    return -BLEND * np.log(near)
 
 
 def shoreline(center, distance):

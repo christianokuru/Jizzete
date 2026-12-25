@@ -62,7 +62,8 @@ def build():
     sdf_mesh("base", base, ((-0.114, -0.114, -0.002), (0.114, 0.114, 0.222)), 0.0013, layered(stone))
     grid("column", column(), shade("skin", "#fbf3e0", translucency=0.6, roughness=0.5), close_u=True, thickness=0.0012)
     tube("bulb", [(0, 0, 0.18), (0, 0, 0.26), (0, 0, 0.38)], 0.011, glow("filament", 3300, 19))
-    lathe("tray", [(0, 0.147), (0.049, 0.147), (0.049, 0.150), (0, 0.150)], material=plain("tray", "#cdbd9f", 0.6), spline=False)
+    lathe("tray", [(0, 0.147), (0.049, 0.147), (0.049, 0.150), (0, 0.150)], material=plain("tray", "#cdbd9f", 0.6),
+          spline=False)
     lamp_light("downlight", (0, 0, 0.130), 0.8).visible_camera = False
-    tube("cable", [(0, 0, 0.145), (0.0, 0.01, 0.05), (0.03, 0.06, 0.004), (0.12, 0.13, 0.003), (0.3, 0.16, 0.003), (0.6, 0.3, 0.003)],
-         0.0026, plain("cable", "#15120f", 0.6))
+    tube("cable", [(0, 0, 0.145), (0.0, 0.01, 0.05), (0.03, 0.06, 0.004), (0.12, 0.13, 0.003), (0.3, 0.16, 0.003),
+                   (0.6, 0.3, 0.003)], 0.0026, plain("cable", "#15120f", 0.6))

@@ -53,7 +53,8 @@ def face(x, y, z, field):
 
 def parting(x, z):
     """Teardrop where the folded wings part like a cloak; negative inside."""
-    drop = [(0.003, 0, 0.143, 0.0060), (0.001, 0, 0.131, 0.0140), (0, 0, 0.108, 0.034), (0, 0, 0.077, 0.049), (0, 0, 0.073, 0.050)]
+    drop = [(0.003, 0, 0.143, 0.0060), (0.001, 0, 0.131, 0.0140), (0, 0, 0.108, 0.034), (0, 0, 0.077, 0.049),
+            (0, 0, 0.073, 0.050)]
     return tapered_path(x, np.zeros_like(x), z, drop, 24)
 
 
@@ -62,13 +63,15 @@ def cloak(outline, y, z):
     front = np.clip(-y * 30, 0, 1)
     swell = 0.0065 * np.exp(-np.clip(outline, 0, None) / 0.030)
     feathers = 0.0013 * bump(np.sin((outline - 0.012) * math.pi / 0.0135), 0.30)
-    spread = np.clip((0.150 - z) / 0.06, 0, 1) * np.clip((outline - 0.016) / 0.01, 0, 1) * np.clip((0.075 - outline) / 0.02, 0, 1)
+    band = np.clip((outline - 0.016) / 0.01, 0, 1) * np.clip((0.075 - outline) / 0.02, 0, 1)
+    spread = band * np.clip((0.150 - z) / 0.06, 0, 1)
     return feathers * spread - swell * front
 
 
 def seam(x, y, z):
     """Fold line where the wings meet, running from the parting up under the chin."""
-    line = tapered_path(x, np.zeros_like(x), z, [(0.003, 0, 0.144, 0), (0.0045, 0, 0.156, 0), (0.0120, 0, 0.168, 0)], 10)
+    fold = [(0.003, 0, 0.144, 0), (0.0045, 0, 0.156, 0), (0.0120, 0, 0.168, 0)]
+    line = tapered_path(x, np.zeros_like(x), z, fold, 10)
     return 0.0022 * bump(line, 0.0024) * np.clip(-y * 30, 0, 1) * np.clip((0.170 - z) / 0.014, 0, 1)
 
 
@@ -93,9 +96,9 @@ def build():
     stoneware = textured("stoneware", "granular_concrete", scale=(5, 5, 5), tint="#d9cdb9", repaint=True, coords="Object",
                          bump=0.15, roughness=0.42, coat=0.35)
     sdf_mesh("owl", owl, ((-0.13, -0.11, -0.004), (0.13, 0.11, 0.305)), 0.0014, stoneware)
-    sphere("ember", EMBER, 0.043, shade("ember", "#f3eccc", translucency=0.42, roughness=0.18, veins=0.2))
-    sphere("core", (EMBER[0], EMBER[1] - 0.004, EMBER[2] - 0.026), 0.010, glow("core", 3300, 80))
-    spill = lamp_light("table bounce", (0, -0.24, 0.02), 0.32, size=0.05)
+    sphere("ember", EMBER, 0.043, shade("ember", "#f8f0cc", translucency=0.36, roughness=0.18, veins=0.2))
+    sphere("core", (EMBER[0], EMBER[1] - 0.004, EMBER[2] - 0.026), 0.010, glow("core", 3300, 95))
+    spill = lamp_light("table bounce", (0, -0.75, 0.10), 3.2, size=0.12)
     spill.visible_camera = spill.visible_glossy = False
     lathe("holder", [(0, 0.012), (0.018, 0.012), (0.018, 0.028), (0, 0.028)], material=plain("holder", "#cfc2ab", 0.5),
           spline=False)

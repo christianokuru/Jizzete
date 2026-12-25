@@ -10,9 +10,10 @@ from lib.materials import glow, plain, shade, textured
 WALL = "#8a7663"
 HEIGHT = 0.41
 DUSK, HALO = 0.26, 1.3
-VIEWS = {"detail": {"fill": 1.35, "center": (0.03, -0.03, 0.12), "azimuth": 20, "elevation": 16, "fstop": 6.3}}
+VIEWS = {"detail": {"fill": 1.15, "center": (0.0, -0.03, 0.155), "azimuth": 14, "elevation": 16, "fstop": 6.3}}
 
-DEPTH, SKIN, COIL, FLOOR = 0.023, 0.005, 0.0060, 0.004
+DEPTH, SKIN = 0.023, 0.005
+COILS = 28
 
 # Loop stations from the base, up the open side and back: x, y, z, band width, lean in degrees, cupping.
 # A positive lean turns the coiled outside to the camera, a negative one the lit inside.
@@ -53,8 +54,8 @@ def place(t, across, out):
     side, outward = side * math.cos(turn) + outward * math.sin(turn), outward * math.cos(turn) - side * math.sin(turn)
     across, out = np.asarray(across), np.asarray(out)
     points = np.array([x, y, z]) + np.outer(across * width / 2, side) + np.outer(out - cup * across**2, outward)
-    lift = points[:, 2] - FLOOR
-    points[:, 2] = FLOOR + 0.5 * (lift + np.sqrt(lift**2 + 1e-5))
+    # Sit flat on the table, easing into the curve.
+    points[:, 2] = 0.5 * (points[:, 2] + np.sqrt(points[:, 2] ** 2 + 1e-5))
     return points
 
 
@@ -69,9 +70,10 @@ def channel(width, samples=520):
     left += [(a, back - SKIN) for a in np.linspace(SKIN - half, 0, 24)]
     right = [(-a, b) for a, b in reversed(left)]
     points = np.array(face + left + right + face[:1])
-    outer = points[:, 1] > back - corner
-    ridge = np.abs(np.cos(points[:, 0] / COIL * math.pi)) ** 0.7
-    points[outer, 1] += 0.0020 * (ridge[outer] - 1)
+    # A fixed number of coils, so they swell and thin with the band instead of running off its edge.
+    ridge = np.abs(np.cos(points[:samples, 0] / (half - corner) * math.pi * COILS / 2)) ** 0.7
+    points[:samples, 1] += 0.0019 * (ridge - 1)
+    points[-1] = points[0]
     points[:, 0] /= half
     return points
 
