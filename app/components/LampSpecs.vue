@@ -5,8 +5,11 @@ const { product } = defineProps<{ product: Product }>()
 
 const specs = computed(() => [
   { name: 'Materials', value: product.materials },
-  { name: 'Size', value: product.dimensions },
+  // Keeps "D 51 cm" together when the line wraps
+  { name: 'Size', value: product.dimensions.replace(/ (?=\d|cm)/g, '\u00A0') },
   { name: 'Bulb', value: product.bulb },
+  // The slider above the lamp must not promise a dimmer that the lamp does not have.
+  ...(product.bulb.includes('dimmable') ? [] : [{ name: 'Dimming', value: 'Ask us before you order if you want to dim this one at home' }]),
 ])
 </script>
 

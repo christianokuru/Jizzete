@@ -134,5 +134,6 @@
   ::after {
     animation-duration: 1ms !important;
     transition-duration: 1ms !important;
+    transition-delay: 0s !important;
   }
 }

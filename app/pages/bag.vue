@@ -24,13 +24,16 @@ useSeoMeta({ robots: 'noindex' })
 
     <div v-else-if="!lines.length" class="mt-6 min-h-[40svh]">
       <p class="max-w-md">
-        There is nothing in it yet. Lamps you add stay here on this device until you order them.
+        It is empty. Lamps you add stay here, on this device, until you order them.
       </p>
       <UButton to="/lamps" class="mt-6" label="See the lamps" />
     </div>
 
     <div v-else class="mt-6 grid items-start gap-x-16 gap-y-12 lg:mt-10 lg:grid-cols-[1.2fr_1fr]">
-      <section aria-label="Lamps in your bag">
+      <section aria-labelledby="chosen">
+        <h2 id="chosen" class="sr-only">
+          Lamps you have chosen
+        </h2>
         <div v-if="error" class="border-l-2 border-alarm pl-4" role="alert">
           <p>We could not load the prices. Your bag is safe.</p>
           <button type="button" class="min-h-11 text-link" @click="refresh()">

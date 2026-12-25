@@ -75,7 +75,12 @@ export default defineNuxtConfig({
     '/': edgeCached,
     '/lamps/**': edgeCached,
     '/lamps/*.avif': { headers: { 'cache-control': 'public, max-age=86400, stale-while-revalidate=2592000' } },
+    // Without a rule the edge keeps these for hours, and the bag would show old prices.
+    '/bag': edgeCached,
+    '/studio': edgeCached,
+    '/delivery': edgeCached,
     '/api/products/**': edgeCached,
+    '/fonts/**': { headers: { 'cache-control': 'public, max-age=86400, stale-while-revalidate=2592000' } },
     '/api/orders': { headers: { 'cache-control': 'no-store' } },
   },
 })

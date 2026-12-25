@@ -3,14 +3,17 @@ const { data: products } = await useProducts()
 const picture = computed(() => products.value.find(({ slug }) => slug === 'igbin'))
 const whatsapp = useWhatsapp()
 
-const brief = reactive({ purpose: 'A room in my home', lamp: '', quantity: 1, change: '' })
+/** Product pages link here with the lamp already chosen. */
+const { lamp } = useRoute().query
+const chosen = products.value.find(({ slug }) => slug === lamp)?.name ?? ''
+const brief = reactive({ purpose: 'A room in my home', lamp: chosen, quantity: 1, change: '' })
 const purposes = ['A room in my home', 'A client’s project', 'A hotel or restaurant', 'A gift']
 
 const message = computed(() => [
   'Hello Jizzete, I would like to talk to the studio.',
   `It is for: ${brief.purpose}`,
   `Lamp: ${brief.lamp || 'not decided yet'}`,
-  `How many: ${brief.quantity}`,
+  `How many: ${brief.quantity >= 1 ? brief.quantity : 'not decided yet'}`,
   ...(brief.change.trim() ? [`Changes: ${brief.change.trim()}`] : []),
 ].join('\n'))
 

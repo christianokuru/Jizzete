@@ -18,13 +18,13 @@ const gallery = computed(() => ([
 const { add } = useBag()
 const quantity = ref(1)
 const whatsapp = useWhatsapp()
-const pageUrl = useSiteUrl()(route.path)
-const askLink = computed(() => whatsapp(`Hello Jizzete, I have a question about ${product.value.name} (${formatNaira(product.value.price)}). ${pageUrl}`))
+const siteUrl = useSiteUrl()
+const askLink = computed(() => whatsapp(`Hello Jizzete, I have a question about ${product.value.name} (${formatNaira(product.value.price)}). ${siteUrl(`/lamps/${product.value.slug}`)}`))
 
 usePageSeo(() => ({
   title: `${product.value.name}, ${product.value.type} lamp`,
   description: `${product.value.summary} ${formatNaira(product.value.price)}, made to order. ${product.value.dimensions}.`,
-  path: route.path,
+  path: `/lamps/${product.value.slug}`,
   image: lampImage(product.value.slug, 'main-on') ? `/lamps/${product.value.slug}-share.jpg` : undefined,
 }))
 useProductSchema(product)
@@ -53,7 +53,8 @@ useProductSchema(product)
           <p class="mt-2 max-w-[34rem] text-sm text-ash">
             Made to order after you confirm. We agree the delivery fee and lead time with you on WhatsApp before you pay.
           </p>
-          <div class="mt-6 flex items-center gap-3">
+          <NuxtLink to="/delivery" class="inline-flex min-h-11 items-center text-sm text-link">How delivery and payment work</NuxtLink>
+          <div class="mt-3 flex items-center gap-3">
             <QuantityStepper v-model="quantity" :label="product.name" />
             <UButton class="hidden grow md:inline-flex" label="Add to bag" @click="add(product.slug, quantity)" />
           </div>
@@ -65,6 +66,10 @@ useProductSchema(product)
         <ArLink :key="product.slug" :slug="product.slug" :name="product.name" class="mt-3" />
 
         <LampSpecs class="mt-10" :product />
+        <p class="mt-6 max-w-[34rem]">
+          Need another size or finish, or more than {{ maxQuantity }}?
+          <NuxtLink :to="{ path: '/studio', query: { lamp: product.slug } }" class="-my-2.5 inline-block py-2.5 text-link">Ask the studio</NuxtLink>
+        </p>
         <p class="mt-4 max-w-[34rem] text-sm text-ash">
           The pictures are 3D renders of our own design, not photographs.
         </p>
@@ -93,6 +98,7 @@ useProductSchema(product)
 
   /* The column stops growing before a short, wide screen would crop the lamp out of its picture. */
   grid-template-columns: min(57.5%, calc(var(--stage-height) * 0.97)) 1fr;
+  grid-template-rows: auto 1fr;
 }
 
 .product :deep(.stage) {

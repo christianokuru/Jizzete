@@ -1,13 +1,5 @@
 <script setup lang="ts">
-const { count, open } = useBag()
-const route = useRoute()
-
-/** The bag page already shows the bag, so its button would cover the form with a copy. */
-function openBag(event: MouseEvent) {
-  if (route.path === '/bag') return
-  event.preventDefault()
-  open.value = true
-}
+const { count } = useBag()
 </script>
 
 <template>
@@ -20,8 +12,8 @@ function openBag(event: MouseEvent) {
       <NuxtLink v-for="link in [{ to: '/lamps', label: 'Lamps' }, { to: '/studio', label: 'Studio' }]" :key="link.to" :to="link.to" class="nav-link">
         <span>{{ link.label }}</span>
       </NuxtLink>
-      <NuxtLink to="/bag" class="nav-link" @click="openBag">
-        <span>Bag</span><span v-if="count" class="ml-1.5 text-lit tabular-nums">{{ count }}</span>
+      <NuxtLink to="/bag" class="nav-link">
+        <span>Bag</span><span v-if="count" class="ml-1.5 text-lit tabular-nums" aria-hidden="true">{{ count }}</span>
         <span class="sr-only" aria-live="polite">{{ count ? `${count} in your bag` : '' }}</span>
       </NuxtLink>
     </nav>

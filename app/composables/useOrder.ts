@@ -19,7 +19,7 @@ export function useOrder() {
     const { name, phone, area } = bag.value.customer
     fields.value = {
       ...(name.trim().length < 2 && { 'customer.name': 'Enter your name.' }),
-      ...(!normalizePhone(phone) && { 'customer.phone': 'Enter a Nigerian mobile number, like 0803 123 4567.' }),
+      ...(!normalizePhone(phone) && { 'customer.phone': 'Enter a Nigerian mobile number, like 0803\u00A0123\u00A04567.' }),
       ...(area.trim().length < 2 && { 'customer.area': 'Enter your area or city.' }),
     }
     return Object.keys(fields.value).length === 0

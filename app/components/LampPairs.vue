@@ -12,13 +12,13 @@ const { add } = useBag()
       Looks right beside it
     </h2>
     <ul class="mt-6 grid gap-0.5 md:mt-10 md:grid-cols-3">
-      <li v-for="product in products" :key="product.slug" class="grid grid-cols-[38%_1fr] md:grid-cols-1">
+      <li v-for="product in products" :key="product.slug" class="grid grid-cols-[38%_1fr] md:grid-cols-1 md:grid-rows-[auto_1fr]">
         <NuxtLink :to="`/lamps/${product.slug}`" tabindex="-1" aria-hidden="true">
-          <LampImage class="aspect-4/5 h-full" :slug="product.slug" view="main-on" :wall="product.wall" alt="" sizes="(min-width: 768px) 33vw, 38vw" />
+          <LampImage class="aspect-4/5 size-full" :slug="product.slug" view="main-on" :wall="product.wall" alt="" sizes="(min-width: 768px) 33vw, 38vw" />
         </NuxtLink>
         <div class="flex flex-col items-start p-5">
           <h3 class="text-name">
-            <NuxtLink :to="`/lamps/${product.slug}`" class="hover:underline">{{ product.name }}</NuxtLink>
+            <NuxtLink :to="`/lamps/${product.slug}`" class="-my-2.5 inline-block py-2.5 hover:underline">{{ product.name }}</NuxtLink>
           </h3>
           <p class="mt-1 text-sm text-ash">
             {{ product.summary }}

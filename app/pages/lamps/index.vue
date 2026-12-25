@@ -6,7 +6,7 @@ const route = useRoute()
 
 const typeLabels: Record<ProductType, string> = { table: 'Table', floor: 'Floor', pendant: 'Pendant', wall: 'Wall' }
 const sorts = [
-  { value: undefined, label: 'Our order' },
+  { value: undefined, label: 'Featured' },
   { value: 'price', label: 'Lowest price' },
   { value: '-price', label: 'Highest price' },
 ]
@@ -58,6 +58,9 @@ usePageSeo(() => ({
 
     <template v-if="shown.length">
       <LampDimmer v-model="manual" :glide-ms label="Dim every lamp" @pointerenter="daylightWanted = true" @focusin="daylightWanted = true" />
+      <h2 class="sr-only">
+        {{ shown.length }} {{ shown.length === 1 ? 'lamp' : 'lamps' }}
+      </h2>
       <ul class="mt-3 grid grid-cols-2 gap-x-0.5 md:grid-cols-3 xl:grid-cols-4">
         <LampTile
           v-for="(product, index) in shown"

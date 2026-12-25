@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import type { Product } from '#shared/types/product'
-
 const products = await loadProducts()
 const heroLamp = computed(() => products.value[0])
 
-/** Lamps shown large; floor lamps are tall in life, so they are tall here too. */
 const large = ['gele', 'ina']
-function tileSize({ slug, type }: Product) {
-  return large.includes(slug) ? 'big' : type === 'floor' ? 'tall' : 'normal'
-}
 
 const tradePicture = computed(() => {
   const options = [['osupa', 'room-on'], ['okun', 'room-on'], ['ikoko', 'detail-on']] as const
@@ -37,8 +31,13 @@ usePageSeo({
 <template>
   <div>
     <LampStage v-if="heroLamp" class="hero" :product="heroLamp" hero :warm-ms="2600">
-      <template #default="{ lit }">
-        <div class="px-gutter pt-3 lg:absolute lg:bottom-32 lg:max-w-[min(46vw,44rem)] lg:transition-colors lg:duration-700" :class="{ 'lg:text-night': !lit }">
+      <template #default="{ lit, glideMs }">
+        <!-- On wide screens this sits on the bare wall, above the furniture, and changes colour as the wall gets dark. -->
+        <div
+          class="px-gutter pt-3 lg:absolute lg:top-[clamp(2rem,9svh,8rem)] lg:max-w-[min(48vw,46rem)] lg:pt-0 lg:pr-0 lg:transition-colors lg:duration-300"
+          :class="{ 'lg:text-night': !lit }"
+          :style="{ transitionDelay: `${glideMs * 0.4}ms` }"
+        >
           <h1 class="text-display">
             The evening starts when you switch it on.
           </h1>
@@ -52,20 +51,20 @@ usePageSeo({
 
     <section class="pt-20 md:pt-28" aria-labelledby="collection">
       <h2 id="collection" class="max-w-xl px-gutter text-title">
-        Each lamp is named for the thing it looks like, in Yoruba or Hausa.
+        Every lamp has a Yoruba or Hausa name, and most of them look like it.
       </h2>
       <ul class="mt-8 grid grid-flow-dense grid-cols-2 gap-x-0.5 md:mt-12 md:grid-cols-4">
         <LampTile
           v-for="product in products"
           :key="product.slug"
           :product
-          :size="tileSize(product)"
+          :big="large.includes(product.slug)"
           :view="product === heroLamp ? 'detail-on' : 'main-on'"
           :class="{ 'md:col-start-3': product.slug === large[1] }"
-          :sizes="tileSize(product) === 'big' ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'"
+          :sizes="large.includes(product.slug) ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'"
         />
-        <li class="flex flex-col justify-end border-t border-seam px-3 pt-6 pb-7 md:px-4">
-          <p class="font-display text-name">
+        <li class="col-span-2 flex flex-col justify-end border-t border-seam px-gutter pt-8 pb-7 md:px-4">
+          <p class="max-w-sm font-display text-title">
             Need one taller, darker, or forty the same?
           </p>
           <NuxtLink to="/studio" class="mt-2 inline-flex min-h-11 items-center text-sm text-link">Ask the studio</NuxtLink>
@@ -81,7 +80,7 @@ usePageSeo({
         <NuxtLink to="/delivery" class="mt-3 inline-flex min-h-11 items-center text-link">Delivery and payment</NuxtLink>
       </div>
       <ol class="md:col-span-7 lg:col-span-6 lg:col-start-7">
-        <li v-for="step in steps" :key="step.name" class="grid grid-cols-[5.5rem_1fr] items-baseline border-t border-seam py-4 last:border-b">
+        <li v-for="step in steps" :key="step.name" class="grid grid-cols-[4.75rem_1fr] items-baseline gap-x-4 border-t border-seam py-4 last:border-b">
           <h3 class="text-name">
             {{ step.name }}
           </h3>
@@ -113,6 +112,13 @@ usePageSeo({
 <style scoped>
 .hero :deep(.stage) {
   height: min(125vw, 51svh);
+}
+
+/* Tablets crop the wide picture; this keeps the vase from showing as a sliver at the edge. */
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .hero :deep(.stage img) {
+    object-position: 42% 50%;
+  }
 }
 
 @media (min-width: 64rem) {

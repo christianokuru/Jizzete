@@ -17,13 +17,24 @@ const portrait = computed(() => lampImage(slug, view))
 const landscape = computed(() => (wideView ? lampImage(slug, wideView) : null))
 const img = useTemplateRef('img')
 
+/** A picture that fails leaves the bare wall, and loads again when the connection returns. */
+const failed = ref(false)
+const attempt = ref(0)
+function retry() {
+  if (!failed.value) return
+  failed.value = false
+  attempt.value++
+}
+
 async function announce() {
   await img.value?.decode().catch(() => {})
   emit('ready')
 }
 onMounted(() => {
-  if (img.value?.complete && img.value.naturalWidth) announce()
+  if (img.value?.complete) img.value.naturalWidth ? announce() : (failed.value = true)
+  window.addEventListener('online', retry)
 })
+onUnmounted(() => window.removeEventListener('online', retry))
 
 if (priority && portrait.value) {
   const preload = { rel: 'preload', as: 'image', type: 'image/avif', fetchpriority: 'high', imagesizes: sizes } as const
@@ -44,8 +55,10 @@ if (priority && portrait.value) {
     <source v-if="portrait && landscape" media="(min-width: 640px)" type="image/avif" :srcset="landscape.srcset" :sizes>
     <img
       v-if="portrait"
+      :key="attempt"
       ref="img"
       class="size-full object-cover"
+      :class="{ 'opacity-0': failed }"
       :src="portrait.src"
       :srcset="portrait.srcset"
       :sizes
@@ -57,6 +70,7 @@ if (priority && portrait.value) {
       :fetchpriority="priority ? 'high' : eager ? 'low' : undefined"
       draggable="false"
       @load="announce"
+      @error="failed = true"
     >
     <span v-else class="block size-full" role="img" :aria-label="alt" />
   </picture>

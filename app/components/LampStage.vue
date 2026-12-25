@@ -47,6 +47,6 @@ const views = computed(() => {
       />
     </div>
     <LampDimmer v-if="canLight" v-model="manual" :glide-ms :label="`Dim ${product.name}`" />
-    <slot :lit="level > 30" />
+    <slot :lit="level > 45" :glide-ms="glideMs" />
   </section>
 </template>

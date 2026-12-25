@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { formatNaira } from '#shared/utils/money'
-import { normalizePhone } from '#shared/utils/phone'
+import { formatPhone, normalizePhone } from '#shared/utils/phone'
 import { orderMessage, whatsappUrl } from '#shared/utils/whatsapp'
 
 const order = {
@@ -28,6 +28,11 @@ describe('normalizePhone', () => {
   it.each(['', '0803123456', '080312345678', '+44 7700 900123', '0123456789', '0803123456a', '+234 603 123 4567'])(
     'rejects %j', input => expect(normalizePhone(input)).toBeNull(),
   )
+})
+
+it('formatPhone groups the digits and keeps them on one line', () => {
+  expect(formatPhone('+2349059952426')).toBe('+234\u00A0905\u00A0995\u00A02426')
+  expect(formatPhone(2349059952426)).toBe('+234\u00A0905\u00A0995\u00A02426')
 })
 
 describe('orderMessage', () => {
