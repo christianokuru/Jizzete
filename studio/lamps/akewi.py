@@ -33,8 +33,8 @@ FAR_LEG = [(0.050, 0.030, 0.042, 0.038), (-0.020, 0.074, 0.042, 0.030), (-0.074,
 NEAR_ARM = [(0.044, -0.058, 0.224, 0.019), (0.026, -0.086, 0.170, 0.0155), (-0.016, -0.086, 0.158, 0.013),
             (-0.066, -0.066, 0.181, 0.010), (-0.098, -0.056, 0.172, 0.0085), (-0.118, -0.050, 0.150, 0.0055)]
 FAR_ARM = [(0.044, 0.058, 0.224, 0.019), (0.012, 0.084, 0.168, 0.0155), (-0.030, 0.076, 0.160, 0.013),
-           (-0.068, 0.040, 0.176, 0.0095), (-0.0885, 0.016, 0.190, 0.0078), (-0.110, 0.012, 0.206, 0.0055)]
-THUMB = [(-0.066, 0.026, 0.180, 0.0070), (-0.064, 0.017, 0.193, 0.0058), (-0.0775, 0.013, 0.2085, 0.0046)]
+           (-0.064, 0.034, 0.172, 0.0098), (-0.0850, -0.004, 0.1945, 0.0078), (-0.112, -0.012, 0.2155, 0.0052)]
+THUMB = [(-0.074, 0.008, 0.180, 0.0070), (-0.061, -0.004, 0.193, 0.0056), (-0.080, -0.010, 0.2135, 0.0044)]
 
 
 def poet(x, y, z):
@@ -54,7 +54,7 @@ def turned(point):
 def leaves(width, height, lift):
     """Both pages of an open book, arching up from the gutter."""
     across = np.linspace(-1, 1, 81)
-    arch = 0.013 * np.abs(across) ** 0.55 * (1 - 0.35 * np.abs(across)) + lift
+    arch = 0.008 * np.abs(across) ** 0.55 * (1 - 0.35 * np.abs(across)) + lift
     return [np.stack([np.full_like(across, h), across * width, arch], axis=1) for h in np.linspace(-height, height, 12)]
 
 
@@ -75,7 +75,7 @@ def build():
     collar = lathe("collar", [(0.0125, 0), (0.0155, 0.001), (0.0165, 0.004), (0.0155, 0.007), (0.012, 0.008)], material=brass())
     collar.location, collar.rotation_euler = turned((-0.0035, 0, 0.302)), Euler((0, math.radians(-15), FACING))
     moon = turned(MOON)
-    sphere("moon", moon, 0.057, shade("moon", "#fbf3e2", translucency=0.55, roughness=0.4, veins=0.2))
+    sphere("moon", moon, 0.057, shade("moon", "#fbf3e2", translucency=0.55, roughness=0.4, veins=0.12))
     sphere("core", (moon[0], moon[1], moon[2] - 0.022), 0.016, glow("core", 3300, 42))
     lamp_light("moonlight", moon, 0.25, size=0.05)
     tube("cable", [(0.09, 0.05, 0.012), (0.16, 0.10, 0.004), (0.28, 0.12, 0.003), (0.6, 0.26, 0.003)], 0.0025,

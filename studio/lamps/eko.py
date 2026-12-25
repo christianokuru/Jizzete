@@ -22,7 +22,7 @@ DROPS = [(0.055, 0.093, 0.014), (-0.060, -0.118, 0.0)]  # x, z, head start of th
 ISLES, SHORES = [0.034, 0.071], [0.110, 0.147, 0.186]
 LIPS = ISLES + SHORES
 TUCK, THICK, STEP = 0.016, 0.0052, 0.0115
-TURN = np.linspace(0, math.tau, 481)
+TURN = np.linspace(0, math.tau, 721)
 
 
 def travel(x, z):
@@ -48,10 +48,16 @@ def trough(index):
 
 
 def swell(index, x, z):
-    """Distance from the wall: up out of the neighbour's shadow, over a crest, curling down at the lip."""
+    """Distance from the wall: up out of the neighbour's shadow, over a crest, curling down at the lip.
+
+    The innermost plate is the drop itself, a low bead.
+    """
     start = LIPS[index - 1] - TUCK if index else 0
     along = np.clip((travel(x, z) - start) / (LIPS[index] - start), 0, 1)
-    rise = 0.5 - 0.5 * np.cos(math.pi * np.minimum(along / 0.72, 1)) - 0.30 * (np.maximum(along - 0.72, 0) / 0.28) ** 2
+    if index:
+        rise = 0.5 - 0.5 * np.cos(math.pi * np.minimum(along / 0.72, 1)) - 0.30 * (np.maximum(along - 0.72, 0) / 0.28) ** 2
+    else:
+        rise = 1.05 * np.cos(0.38 * math.pi * along)
     return trough(index) + (0.0125 + 0.003 * np.sin(9 * x - 7 * z + index)) * rise
 
 

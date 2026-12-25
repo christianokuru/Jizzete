@@ -5,11 +5,11 @@ import bpy
 from PIL import Image, ImageChops, ImageFilter
 
 
-def render(path: Path, size=(1080, 1350), samples=128, exposure=0.0):
+def render(path: Path, size=(1080, 1350), samples=64, exposure=0.0):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     cycles = scene.cycles
-    cycles.samples, cycles.use_adaptive_sampling, cycles.adaptive_threshold = samples, True, 0.025
+    cycles.samples, cycles.use_adaptive_sampling, cycles.adaptive_threshold = samples, True, 0.035
     cycles.use_denoising, cycles.denoiser = True, "OPENIMAGEDENOISE"
     cycles.max_bounces, cycles.transmission_bounces, cycles.sample_clamp_indirect = 10, 8, 8
     scene.render.resolution_x, scene.render.resolution_y = size

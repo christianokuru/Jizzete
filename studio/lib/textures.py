@@ -8,7 +8,7 @@ API = "https://api.polyhaven.com/files/"
 MAPS = {"Diffuse": "color", "nor_gl": "normal", "Rough": "roughness"}
 
 
-def _get(url: str) -> bytes:
+def download(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": "blender-studio"})
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read()
@@ -21,7 +21,7 @@ def fetch(slug: str, resolution: str = "2k") -> dict[str, Path]:
     if all(path.exists() for path in paths.values()):
         return paths
     folder.mkdir(parents=True, exist_ok=True)
-    files = json.loads(_get(API + slug))
+    files = json.loads(download(API + slug))
     for source, name in MAPS.items():
-        paths[name].write_bytes(_get(files[source][resolution]["jpg"]["url"]))
+        paths[name].write_bytes(download(files[source][resolution]["jpg"]["url"]))
     return paths

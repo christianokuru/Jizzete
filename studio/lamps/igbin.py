@@ -84,7 +84,7 @@ def cradle(x, y, z):
         arch = (np.sqrt((across / 0.045) ** 2 + (z / 0.052) ** 2) - 1) * 0.045
         solid = smooth_subtract(solid, arch, 0.006)
     rim_plane = z - (0.151 - 0.30 * x + 0.10 * y)
-    solid = -smooth_union(-solid, -smooth_union(rim_plane, -z, 0.001), 0.004)
+    solid = np.maximum(-smooth_union(-solid, -rim_plane, 0.004), -z)
     return smooth_subtract(solid, body - 0.0025, 0.002)
 
 

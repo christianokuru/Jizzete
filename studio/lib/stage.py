@@ -41,7 +41,7 @@ def cove(wall: str, height: float):
     return surface("cove", fn, 2, 160, paint)
 
 
-def _area(name, location, target, size, power, color):
+def area(name, location, target, size, power, color):
     data = bpy.data.lights.new(name, "AREA")
     data.size, data.color = size, color
     data["day_power"] = power
@@ -54,9 +54,9 @@ def _area(name, location, target, size, power, color):
 
 def daylight(height: float):
     h, middle = height, (0, 0, height * 0.5)
-    _area("window", (-2.6 * h, -1.6 * h, 2.4 * h), middle, 1.5 * h, 95 * h * h, (1.0, 0.93, 0.84))
-    _area("bounce", (2.8 * h, -2.2 * h, 1.2 * h), middle, 2.6 * h, 16 * h * h, (0.86, 0.91, 1.0))
-    _area("rim", (1.7 * h, 1.1 * h, 2.3 * h), middle, 0.7 * h, 20 * h * h, (1.0, 0.95, 0.9))
+    area("window", (-2.6 * h, -1.6 * h, 2.4 * h), middle, 1.5 * h, 95 * h * h, (1.0, 0.93, 0.84))
+    area("bounce", (2.8 * h, -2.2 * h, 1.2 * h), middle, 2.6 * h, 16 * h * h, (0.86, 0.91, 1.0))
+    area("rim", (1.7 * h, 1.1 * h, 2.3 * h), middle, 0.7 * h, 20 * h * h, (1.0, 0.95, 0.9))
 
 
 def switch(lit: bool, dusk: float = DUSK):
