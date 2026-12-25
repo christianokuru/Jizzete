@@ -5,12 +5,12 @@
     "main-off": "5565a0a9",
     "hero-wide-on": "c96692c2",
     "main-on": "e3d35e71",
-    "room-on": "774b0aad"
+    "room-on": "c5c2b800"
   },
   "igbin": {
     "main-off": "97bd8c97",
     "main-on": "e97041e3",
-    "detail-on": "09727249"
+    "detail-on": "d7d38953"
   },
   "ikoko": {
     "detail-on": "7c6fa5c1",
@@ -23,24 +23,26 @@
     "detail-on": "5b65fb1b"
   },
   "fitila": {
-    "detail-on": "6e245e7c",
+    "detail-on": "d0c0a686",
     "main-off": "89e12193",
-    "main-on": "509011cd"
+    "main-on": "b9f85048"
   },
   "opo": {
-    "detail-on": "4a0f05c3",
-    "main-off": "10ba0a30",
-    "main-on": "7a2d0856"
+    "detail-on": "878db34f",
+    "main-off": "504c5d65",
+    "main-on": "781c8acc"
   },
   "eko": {
-    "detail-on": "f7f97f17",
-    "main-off": "0b65c4f7",
-    "main-on": "b85d42e6"
+    "detail-on": "4c18d620",
+    "main-off": "a7eeb601",
+    "main-on": "ad62426e",
+    "room-on": "de5ca016"
   },
   "akewi": {
-    "detail-on": "0f5204c7",
-    "main-off": "8f7aef0c",
-    "main-on": "96d9542e"
+    "detail-on": "804ebede",
+    "main-off": "917c388a",
+    "main-on": "3f4ebad1",
+    "room-on": "13009a4d"
   },
   "haske": {
     "detail-on": "64510ff1",
@@ -48,19 +50,20 @@
     "main-on": "2c8c5cd3"
   },
   "ina": {
-    "detail-on": "6991de52",
-    "main-off": "a4082f0b",
-    "main-on": "54e28853"
+    "detail-on": "61b8db78",
+    "main-off": "671cbe04",
+    "main-on": "cb4849a9"
   },
   "okun": {
-    "detail-on": "b4782947",
-    "main-off": "99ec9feb",
-    "main-on": "437c7c94"
+    "detail-on": "434d9d84",
+    "main-off": "86081a77",
+    "main-on": "792d52cd",
+    "room-on": "68d1f4d7"
   },
   "osupa": {
-    "detail-on": "ccc33f4c",
+    "detail-on": "4042a68c",
     "main-off": "85c285ed",
     "main-on": "3f42447b",
-    "room-on": "e99c3b26"
+    "room-on": "7bf2c2b5"
   }
 }
