@@ -27,9 +27,11 @@ POSITIONS = {
     "okun": (1.42, -0.35, 0.98),
     "akewi": (2.18, 0, TOP), "opo": (2.68, 0, TOP), "haske": (3.14, 0, TOP), "ikoko": (3.7, 0, TOP),
 }
-WALL = "#86705d"
+WALL = "#6d5442"
 SIZE = (2880, 900)
 HEIGHT = 2.62
+# Twelve lamps light one wall, so the camera closes down to keep their shades from burning out.
+EXPOSURE = -0.95
 
 
 def furnish():
@@ -86,7 +88,7 @@ def main():
     (ROOT.parent / "app/assets/family.json").write_text(json.dumps(areas, indent=2) + "\n")
 
     stage.switch(True, 0.3)
-    output.render(ROOT / ".out" / ("draft" if draft else "final") / "family-wide-on.png", size=size, samples=40 if draft else 72)
+    output.render(ROOT / ".out" / ("draft" if draft else "final") / "family-wide-on.png", size=size, samples=40 if draft else 72, exposure=EXPOSURE)
     print("family done", flush=True)
 
 
