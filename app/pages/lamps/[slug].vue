@@ -55,9 +55,9 @@ useProductSchema(product)
         <div class="order-1 px-gutter pt-8 pb-14 md:p-0">
           <template v-if="product.available">
             <p class="max-w-[34rem] text-sm text-ash md:mt-6">
-              Made to order after you confirm. We agree the delivery fee and lead time with you on WhatsApp before you pay.
+              Made for you in {{ leadTime(product.type) }}. Delivery is {{ deliveryFee(product.type) }}. If it arrives damaged, we replace it free.
             </p>
-            <NuxtLink to="/delivery" class="inline-flex min-h-11 items-center text-sm text-link">How delivery and payment work</NuxtLink>
+            <NuxtLink to="/delivery" class="inline-flex min-h-11 items-center text-sm text-link">Delivery, payment and returns</NuxtLink>
             <div class="mt-3 flex items-center gap-3">
               <QuantityStepper v-model="quantity" :label="product.name" />
               <UButton class="hidden grow md:inline-flex" label="Add to bag" @click="add(product.slug, quantity)" />

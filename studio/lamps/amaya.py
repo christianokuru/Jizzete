@@ -1,4 +1,4 @@
-"""Eko: two drops in a still lagoon, their ripples meeting in plaster, light leaking from under every swell."""
+"""Amaya: two drops in a still lagoon, their ripples meeting in plaster, light leaking from under every swell."""
 import math
 
 import bpy

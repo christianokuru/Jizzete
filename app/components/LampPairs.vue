@@ -14,8 +14,8 @@ const total = computed(() => available.value.reduce((sum, product) => sum + prod
     <h2 id="pairs" class="px-gutter text-title">
       Looks right beside it
     </h2>
-    <ul class="mt-6 grid gap-0.5 md:mt-10 md:grid-cols-3">
-      <li v-for="product in products" :key="product.slug" class="grid grid-cols-[38%_1fr] md:grid-cols-1 md:grid-rows-[auto_1fr]">
+    <ul class="mt-6 grid grid-cols-1 gap-0.5 md:mt-10 md:grid-cols-3">
+      <li v-for="product in products" :key="product.slug" class="grid grid-cols-[38%_minmax(0,1fr)] md:grid-cols-1 md:grid-rows-[auto_1fr]">
         <NuxtLink :to="`/lamps/${product.slug}`" tabindex="-1" aria-hidden="true">
           <LampImage class="aspect-4/5 size-full" :slug="product.slug" view="main-on" :wall="product.wall" alt="" sizes="(min-width: 768px) 33vw, 38vw" />
         </NuxtLink>

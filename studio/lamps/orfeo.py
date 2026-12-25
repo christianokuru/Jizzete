@@ -1,4 +1,4 @@
-"""Akewi: a poet in dark bronze, one knee drawn up, reading by the moon they wear for a head."""
+"""Orfeo: a poet in dark bronze, one knee drawn up, reading by the moon they wear for a head."""
 import math
 
 import numpy as np

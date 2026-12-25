@@ -34,7 +34,7 @@ export function orderMessage({ reference, items, total, customer }: WhatsAppOrde
     'Delivery: to be confirmed',
     '',
     `Name: ${plain(customer.name)}`,
-    `Area: ${plain(customer.area)}`,
+    `Deliver to: ${plain(customer.area)}`,
     `Phone: ${plain(customer.phone)}`,
     ...(note ? [`Note: ${note}`] : []),
   ].join('\n')

@@ -1,4 +1,4 @@
-"""Osupa: the crescent as it hangs over Lagos, tipped on its back, resting in a river stone."""
+"""Luna: the crescent as it hangs over Lagos, tipped on its back, resting in a river stone."""
 import math
 
 from lib.geometry import surface, tube

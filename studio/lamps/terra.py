@@ -1,4 +1,4 @@
-"""Ikoko: a coil-built terracotta loop, broad as a pot at the base, that folds over its own light."""
+"""Terra: a coil-built terracotta loop, broad as a pot at the base, that folds over its own light."""
 import math
 
 import numpy as np

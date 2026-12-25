@@ -8,8 +8,9 @@ const specs = computed(() => [
   // Keeps "D 51 cm" together when the line wraps
   { name: 'Size', value: product.dimensions.replace(/ (?=\d|cm)/g, '\u00A0') },
   { name: 'Bulb', value: product.bulb },
-  // The slider above the lamp must not promise a dimmer that the lamp does not have.
-  ...(product.bulb.includes('dimmable') ? [] : [{ name: 'Dimming', value: 'Ask us before you order if you want to dim this one at home' }]),
+  { name: 'Dimmer', value: 'Included' },
+  { name: 'Ready in', value: leadTime(product.type) },
+  { name: 'Delivery', value: `${deliveryFee(product.type)}. Quoted for anywhere else` },
 ])
 </script>
 

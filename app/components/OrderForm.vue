@@ -27,11 +27,11 @@ onUnmounted(() => {
     <UFormField label="Your name" name="name" :error="fields['customer.name']">
       <UInput v-model="bag.customer.name" autocomplete="name" autocapitalize="words" maxlength="80" />
     </UFormField>
-    <UFormField label="Phone number" name="phone" :error="fields['customer.phone']" help="The number you use on WhatsApp, if you can.">
+    <UFormField label="Phone number" name="phone" :error="fields['customer.phone']" help="The one you use on WhatsApp. Outside Nigeria, start with your country code.">
       <UInput v-model="bag.customer.phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" />
     </UFormField>
-    <UFormField label="Area in Lagos, or your city" name="area" :error="fields['customer.area']" help="So we can work out the delivery fee.">
-      <UInput v-model="bag.customer.area" autocomplete="address-level2" placeholder="Lekki Phase 1" maxlength="120" />
+    <UFormField label="Where should it go?" name="area" :error="fields['customer.area']" help="An area in Lagos, or any other city and country.">
+      <UInput v-model="bag.customer.area" placeholder="Lekki Phase 1" maxlength="120" />
     </UFormField>
     <UFormField label="Note" name="note" hint="Optional" :error="fields['customer.note']">
       <UTextarea v-model="bag.customer.note" :rows="3" maxlength="300" placeholder="It is a gift, I need it by a date, I want another finish" />
@@ -48,7 +48,7 @@ onUnmounted(() => {
       <p class="mt-3 text-sm text-ash" aria-live="polite">
         {{ slow
           ? 'Your connection is slow. Still sending, keep this page open.'
-          : 'WhatsApp opens with your order written out. We reply with the delivery fee and lead time, and you pay after that.' }}
+          : 'WhatsApp opens with your order written out. We confirm the fee and the date, and you pay after that.' }}
       </p>
     </div>
   </form>

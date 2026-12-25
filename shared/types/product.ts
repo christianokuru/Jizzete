@@ -4,7 +4,7 @@ export type ProductType = (typeof productTypes)[number]
 export interface Product {
   slug: string
   name: string
-  /** What the name means, e.g. "The head-wrap" */
+  /** What the name means, e.g. "Pearl (French)" */
   meaning: string
   type: ProductType
   /** One line for listings */

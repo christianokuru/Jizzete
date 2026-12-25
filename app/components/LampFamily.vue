@@ -26,7 +26,7 @@ const lamps = computed(() => products.flatMap((product) => {
   <section v-if="lampImage('family', 'wide-on')" aria-labelledby="family">
     <div class="gap-x-12 px-gutter md:flex md:items-end md:justify-between">
       <h2 id="family" class="text-title">
-        The whole family, at their real sizes
+        Meet the family, at their real sizes
       </h2>
       <p class="mt-3 max-w-[26rem] text-ash">
         One room, everything to scale. The chair is 117&nbsp;cm tall. Choose a lamp to see it up close.

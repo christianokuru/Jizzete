@@ -53,7 +53,7 @@ function closeIfHere(event: MouseEvent) {
         <span class="text-name tabular-nums">{{ formatNaira(total) }}</span>
       </p>
       <p class="mt-1 text-sm text-ash">
-        We confirm the delivery fee and lead time on WhatsApp before you pay.
+        Plus delivery, {{ formatNaira(lagosDelivery.standard) }} in Lagos for most lamps. You pay after we confirm on WhatsApp.
       </p>
       <UButton to="/bag" replace block class="mt-4" label="Order these" />
     </template>

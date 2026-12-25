@@ -12,7 +12,7 @@ onMounted(() => heading.value?.focus())
       Your order <span class="whitespace-nowrap">{{ reference }}</span> is ready
     </h2>
     <p class="mt-4 max-w-md">
-      WhatsApp should have opened with the order written out. Press send there, and we reply with the delivery fee and lead time.
+      WhatsApp should have opened with the order written out. Press send there, and we reply to confirm the delivery fee and the date.
     </p>
     <p class="mt-6 text-ash">
       WhatsApp did not open?

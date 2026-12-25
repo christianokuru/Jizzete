@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { data: products } = await useProducts()
-const picture = computed(() => products.value.find(({ slug }) => slug === 'igbin'))
+const picture = computed(() => products.value.find(({ slug }) => slug === 'ondine'))
 const whatsapp = useWhatsapp()
 
 /** Product pages link here with the lamp already chosen. */
@@ -33,7 +33,7 @@ usePageSeo({
         </h1>
         <div class="mt-6 max-w-[34rem] space-y-4 text-ash md:mt-8">
           <p>
-            Every lamp here is made to order, so ask us to change one. You might want Òṣùpá lower for a room with a low ceiling, Gele in a darker wood, or the same light at every door of a corridor.
+            Every lamp here is made to order, so ask us to change one. You might want Luna lower for a room with a low ceiling, Zuri in a darker wood, or the same light at every door of a corridor.
           </p>
           <p>
             Tell us what the room is and what you want it to feel like at night. We answer with what is possible, the price and how long it takes. Nothing is made until you agree.

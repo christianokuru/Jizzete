@@ -6,8 +6,8 @@ import { orderMessage, whatsappUrl } from '#shared/utils/whatsapp'
 const order = {
   reference: 'JZ-7K3QD',
   items: [
-    { name: 'Gele', quantity: 1, unitPrice: 185000 },
-    { name: 'Ìkòkò', quantity: 2, unitPrice: 135000 },
+    { name: 'Zuri', quantity: 1, unitPrice: 185000 },
+    { name: 'Terra', quantity: 2, unitPrice: 135000 },
   ],
   total: 455000,
   customer: { name: 'Ada Obi', phone: '+2348031234567', area: 'Lekki Phase 1', note: 'Call first' },
@@ -25,7 +25,10 @@ describe('normalizePhone', () => {
   it.each(['08031234567', '0803 123 4567', '+234 803 123 4567', '2348031234567', '+234(0)803-123-4567', '8031234567', '002348031234567'])(
     'accepts %s', input => expect(normalizePhone(input)).toBe('+2348031234567'),
   )
-  it.each(['', '0803123456', '080312345678', '+44 7700 900123', '0123456789', '0803123456a', '+234 603 123 4567'])(
+  it.each([['+44 7700 900123', '+447700900123'], ['0044 7700 900123', '+447700900123'], ['+44 (0)7700 900123', '+447700900123'], ['+1 (212) 555-0123', '+12125550123']])(
+    'accepts %s from abroad', (input, phone) => expect(normalizePhone(input)).toBe(phone),
+  )
+  it.each(['', '0803123456', '080312345678', '7700 900123', '0123456789', '0803123456a', '+234 603 123 4567', '+44 7700', '+0 7700 900123', '+44 7700 900123 00000'])(
     'rejects %j', input => expect(normalizePhone(input)).toBeNull(),
   )
 })
@@ -40,14 +43,14 @@ describe('orderMessage', () => {
     expect(orderMessage(order)).toBe([
       'Hello Jizzete, I would like to order. Reference *JZ-7K3QD*',
       '',
-      '1 x Gele: ₦185,000',
-      '2 x Ìkòkò: ₦270,000 (₦135,000 each)',
+      '1 x Zuri: ₦185,000',
+      '2 x Terra: ₦270,000 (₦135,000 each)',
       '',
       '*Items total: ₦455,000*',
       'Delivery: to be confirmed',
       '',
       'Name: Ada Obi',
-      'Area: Lekki Phase 1',
+      'Deliver to: Lekki Phase 1',
       'Phone: +2348031234567',
       'Note: Call first',
     ].join('\n'))

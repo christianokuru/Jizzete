@@ -17,7 +17,7 @@ interface PageSeo {
 export function usePageSeo(page: MaybeRefOrGetter<PageSeo>) {
   const siteUrl = useSiteUrl()
   const seo = computed(() => toValue(page))
-  const image = computed(() => siteUrl(seo.value.image ?? '/lamps/gele-share.jpg'))
+  const image = computed(() => siteUrl(seo.value.image ?? '/lamps/zuri-share.jpg'))
 
   useHead({ link: [{ rel: 'canonical', href: () => siteUrl(seo.value.path) }] })
   useSeoMeta({

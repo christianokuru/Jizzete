@@ -1,4 +1,4 @@
-"""Haske: one black line drawn into the air, holding a sail of silk that twists as it climbs."""
+"""Helena: one black line drawn into the air, holding a sail of silk that twists as it climbs."""
 import math
 
 import numpy as np

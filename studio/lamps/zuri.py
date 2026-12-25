@@ -1,4 +1,4 @@
-"""Gele: a walnut band tied around a column of light, like a head-wrap."""
+"""Zuri: a walnut band tied around a column of light, like a head-wrap."""
 import math
 
 from lib.geometry import lathe, surface, tube

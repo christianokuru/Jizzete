@@ -1,4 +1,4 @@
-"""Igbin: a snail's coil of ribbed light, tipped to show its spiral, held in a dark four-footed cradle."""
+"""Ondine: a snail's coil of ribbed light, tipped to show its spiral, held in a dark four-footed cradle."""
 import math
 
 import numpy as np

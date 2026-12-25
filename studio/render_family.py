@@ -20,12 +20,12 @@ from lib.furniture import place  # noqa: E402
 
 TOP = room.SIDEBOARD_TOP
 POSITIONS = {
-    "eko": (-2.62, -0.6, 0.98),
-    "gele": (-3.55, 0, TOP), "owiwi": (-3.08, 0, TOP), "fitila": (-2.6, 0, TOP),
-    "ina": (-2.12, 0, TOP), "igbin": (-1.68, 0, TOP),
-    "osupa": (-0.02, -0.1, 0),
-    "okun": (1.42, -0.35, 0.98),
-    "akewi": (2.18, 0, TOP), "opo": (2.68, 0, TOP), "haske": (3.14, 0, TOP), "ikoko": (3.7, 0, TOP),
+    "amaya": (-2.62, -0.6, 0.98),
+    "zuri": (-3.55, 0, TOP), "minerva": (-3.08, 0, TOP), "margot": (-2.6, 0, TOP),
+    "vesta": (-2.12, 0, TOP), "ondine": (-1.68, 0, TOP),
+    "luna": (-0.02, -0.1, 0),
+    "marisol": (1.42, -0.35, 0.98),
+    "orfeo": (2.18, 0, TOP), "sylvie": (2.68, 0, TOP), "helena": (3.14, 0, TOP), "terra": (3.7, 0, TOP),
 }
 WALL = "#6d5442"
 SIZE = (2880, 900)
@@ -45,14 +45,14 @@ def furnish():
 def build_lamps():
     """Build each lamp in place and return the objects that belong to it."""
     objects = {}
-    # Eko re-aims the studio window, so it gets a stand-in that is thrown away afterwards.
+    # Amaya re-aims the studio window, so it gets a stand-in that is thrown away afterwards.
     stand_ins = [stage.area(name, (0, 0, 3), (0, 0, 0), 1, 0, (1, 1, 1)) for name in ("window", "bounce")]
     for slug, position in POSITIONS.items():
         before = set(bpy.data.objects)
         lamp = importlib.import_module(f"lamps.{slug}")
         room.move_in(lamp, position)
         objects[slug] = [obj for obj in set(bpy.data.objects) - before if obj.type in {"MESH", "CURVE"}]
-        if slug == "eko":
+        if slug == "amaya":
             for light in stand_ins:
                 bpy.data.lights.remove(light.data)
     return objects

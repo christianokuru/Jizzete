@@ -1,4 +1,4 @@
-"""Fitila: a bentwood arm bowing three stacked domes over a pinched brass dish that holds a glowing pearl."""
+"""Margot: a bentwood arm bowing three stacked domes over a pinched brass dish that holds a glowing pearl."""
 import math
 
 import numpy as np

@@ -1,4 +1,4 @@
-"""Ina: three carved tongues of wood wrapped round an ember, parted where the fire shows."""
+"""Vesta: three carved tongues of wood wrapped round an ember, parted where the fire shows."""
 import math
 
 from scipy.interpolate import CubicSpline

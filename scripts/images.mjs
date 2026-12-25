@@ -11,7 +11,7 @@ const output = `${root}public/lamps`
 const manifestPath = `${root}app/assets/lamps.json`
 
 /** The lamp on the home page. Until studio renders its landscape view, one is made from its main view. */
-const heroSlug = 'gele'
+const heroSlug = 'zuri'
 const portrait = [360, 640, 1080]
 const landscape = [640, 1080, 1920]
 /** The room with every lamp in it, from studio/render_family.py */

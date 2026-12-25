@@ -1,4 +1,4 @@
-"""Owiwi: a sleeping owl in speckled stoneware, wings drawn around an ember in its belly."""
+"""Minerva: a sleeping owl in speckled stoneware, wings drawn around an ember in its belly."""
 import math
 
 import numpy as np

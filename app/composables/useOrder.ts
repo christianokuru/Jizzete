@@ -1,6 +1,6 @@
 import { FetchError } from 'ofetch'
 import type { OrderErrorData, OrderResponse } from '#shared/types/order'
-import { normalizePhone } from '#shared/utils/phone'
+import { normalizePhone, phoneHint } from '#shared/utils/phone'
 
 /** Sends the bag, then hands over to WhatsApp. A retry of the same order reuses its id, so it is stored once. */
 export function useOrder() {
@@ -19,8 +19,8 @@ export function useOrder() {
     const { name, phone, area } = bag.value.customer
     fields.value = {
       ...(name.trim().length < 2 && { 'customer.name': 'Enter your name.' }),
-      ...(!normalizePhone(phone) && { 'customer.phone': 'Enter a Nigerian mobile number, like 0803\u00A0123\u00A04567.' }),
-      ...(area.trim().length < 2 && { 'customer.area': 'Enter your area or city.' }),
+      ...(!normalizePhone(phone) && { 'customer.phone': phoneHint }),
+      ...(area.trim().length < 2 && { 'customer.area': 'Enter the area or city it should go to.' }),
     }
     return Object.keys(fields.value).length === 0
   }

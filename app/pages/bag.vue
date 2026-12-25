@@ -47,7 +47,7 @@ useSeoMeta({ robots: 'noindex' })
             <span class="text-title font-display tabular-nums">{{ formatNaira(total) }}</span>
           </p>
           <p class="mt-1 max-w-md text-sm text-ash">
-            Delivery is not included. Every lamp is made to order, and we agree the fee and lead time with you before you pay.
+            Delivery in Lagos is {{ formatNaira(lagosDelivery.standard) }} for the whole order, or {{ formatNaira(lagosDelivery.floor) }} with a floor lamp. We quote anywhere else on WhatsApp before you pay.
           </p>
         </template>
       </section>
@@ -56,7 +56,7 @@ useSeoMeta({ robots: 'noindex' })
         <OrderSent v-if="sent?.reference && sent.whatsappUrl && !editing" :reference="sent.reference" :whatsapp-url="sent.whatsappUrl" @edit="editing = true" @clear="clear" />
         <template v-else>
           <h2 class="mb-6 text-title">
-            Where is it going?
+            Your details
           </h2>
           <OrderForm :sending :slow :failure :fields @send="send" />
         </template>

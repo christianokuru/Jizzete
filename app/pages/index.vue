@@ -2,20 +2,20 @@
 const products = await loadProducts()
 const heroLamp = computed(() => products.value[0])
 
-const large = ['gele', 'ina']
+const large = ['zuri', 'vesta']
 
 const tradePicture = computed(() => {
-  const options = [['osupa', 'room-on'], ['okun', 'room-on'], ['ikoko', 'detail-on']] as const
+  const options = [['luna', 'room-on'], ['marisol', 'room-on'], ['terra', 'detail-on']] as const
   const [slug, view] = options.find(([slug, view]) => lampImage(slug, view)) ?? []
   const product = products.value.find(product => product.slug === slug)
   return product && view ? { slug: product.slug, wall: product.wall, view, alt: `${product.name}, lit` } : null
 })
 
 const steps = [
-  { name: 'Choose', text: 'Put the lamps you want in your bag, then add your name, phone number and area.' },
+  { name: 'Choose', text: 'Put the lamps you want in your bag, then say where they are going.' },
   { name: 'Send', text: 'Your order opens in WhatsApp, already written. You only press send.' },
-  { name: 'Agree', text: 'We reply with the delivery fee to your area and how long your lamp takes to make.' },
-  { name: 'Pay', text: 'You pay once you are happy with both.' },
+  { name: 'Agree', text: 'We confirm the delivery fee and the date. Most lamps take 3 to 4 weeks to make.' },
+  { name: 'Pay', text: 'Half to start, by transfer or card. The other half when your lamp is ready.' },
 ]
 
 const whatsapp = useWhatsapp()
@@ -23,7 +23,7 @@ const tradeLink = whatsapp('Hello Jizzete, I would like to talk about lamps for 
 
 usePageSeo({
   title: 'Sculptural lamps, made to order',
-  description: 'Table, floor, wall and pendant lamps named in Yoruba and Hausa, each made to order. Choose here, agree delivery on WhatsApp, then pay.',
+  description: 'Table, floor, wall and pendant lamps that look like sculpture, each made to order. Choose here, agree delivery on WhatsApp, then pay.',
   path: '/',
 })
 </script>
@@ -53,7 +53,7 @@ usePageSeo({
 
     <section class="pt-20 md:pt-28" aria-labelledby="collection">
       <h2 id="collection" class="max-w-xl px-gutter text-title">
-        Every lamp has a Yoruba or Hausa name, and most of them look like it.
+        Each one has a name, and a reason for it.
       </h2>
       <ul class="mt-8 grid grid-flow-dense grid-cols-2 gap-x-0.5 md:mt-12 md:grid-cols-4">
         <LampTile

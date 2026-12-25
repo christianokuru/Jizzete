@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from lib import output, room, stage  # noqa: E402
 
-KIND = {"osupa": "floor", "okun": "pendant", "eko": "wall"}
+KIND = {"luna": "floor", "marisol": "pendant", "amaya": "wall"}
 HERO = {"target": (-0.33, 0, 0.9), "distance": 1.55, "azimuth": 0, "elevation": 4}
 
 

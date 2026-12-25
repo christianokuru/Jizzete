@@ -1,18 +1,23 @@
 <script setup lang="ts">
+import { formatNaira } from '#shared/utils/money'
+
 const whatsapp = useWhatsapp()
 
 const answers = [
-  { question: 'How do I order?', text: 'Put your lamps in the bag, add your name, phone number and area, and send. WhatsApp opens with the order already written, with a reference that starts with JZ. Press send there and we take it from that message.' },
-  { question: 'What does delivery cost?', text: 'It depends on the lamp and where it is going. We tell you the fee on WhatsApp before you pay, so there is nothing to discover later.' },
-  { question: 'How long does a lamp take?', text: 'Every lamp is made after you order it. We give you the lead time for your lamp in the same conversation, before you pay. If you need it by a date, put the date in the note.' },
-  { question: 'When do I pay?', text: 'After we have agreed the lamp, the delivery fee and the lead time. Nothing is charged on this website.' },
-  { question: 'Can I return it?', text: 'We confirm the return terms for your order on WhatsApp before you pay. Ask there if anything is unclear.' },
+  { question: 'How do I order?', text: 'Put your lamps in the bag, tell us who you are and where they are going, and send. WhatsApp opens with the order already written, with a reference that starts with JZ. Press send there and we take it from that message.' },
+  { question: 'What does delivery cost?', text: `In Lagos, ${formatNaira(lagosDelivery.standard)} for the whole order. With a floor lamp it is ${formatNaira(lagosDelivery.floor)}, and we carry it in and set it up. Anywhere else in Nigeria or abroad, we quote you on WhatsApp before you pay.` },
+  { question: 'How long does a lamp take?', text: `Every lamp is made after you order it. Table, wall and hanging lamps take ${leadTime('table')}, and floor lamps take ${leadTime('floor')}. If you need it by a date, put the date in the note.` },
+  { question: 'How do I pay?', text: 'Half when we start making your lamp, and half when it is ready to leave us. Pay by bank transfer, or by card with a link we send you on WhatsApp. Nothing is charged on this website.' },
+  { question: 'I am abroad. Can I send one home?', text: 'Yes. Order with your own number and country code, and give us the address in Nigeria. Pay by card, and we send you a picture of the lamp lit before it goes out.' },
+  { question: 'What if it arrives damaged?', text: 'Send us a picture on WhatsApp within 48 hours. We repair or replace the lamp and cover the transport both ways.' },
+  { question: 'Can I return it?', text: 'Yes, within 7 days of delivery, unused and in its box. We refund the lamp but not the delivery. Lamps made in a size or finish you asked for cannot come back unless they are faulty.' },
+  { question: 'Do bulbs and dimmers come with it?', text: 'Yes, both. Every lamp arrives with its bulb or built-in light and a dimmer, so it works the evening it arrives.' },
   { question: 'Are the pictures real?', text: 'They are 3D renders of our own designs, not photographs. The size on each page is the size of the lamp.' },
 ]
 
 usePageSeo({
-  title: 'Delivery and payment',
-  description: 'How ordering a Jizzete lamp works: order here, agree the delivery fee and lead time on WhatsApp, then pay.',
+  title: 'Delivery, payment and returns',
+  description: 'Delivery fees, how long a lamp takes to make, how to pay, and what happens if something goes wrong.',
   path: '/delivery',
 })
 </script>

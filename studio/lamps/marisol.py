@@ -1,4 +1,4 @@
-"""Okun: a jellyfish caught mid-pulse, pleated skin above, ruffled arms and glass threads below."""
+"""Marisol: a jellyfish caught mid-pulse, pleated skin above, ruffled arms and glass threads below."""
 import math
 import random
 

@@ -1,4 +1,4 @@
-"""Opo: a raked, fluted column of light growing out of a printed base that stands on five leaning roots."""
+"""Sylvie: a raked, fluted column of light growing out of a printed base that stands on five leaning roots."""
 import math
 
 import numpy as np
