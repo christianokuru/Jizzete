@@ -10,7 +10,7 @@ const phone = formatPhone(useRuntimeConfig().public.whatsappNumber)
     <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
       <div>
         <p class="max-w-sm text-pretty">
-          Jizzete makes sculptural lamps to order. The pictures on this site are 3D renders of our own designs.
+          <span class="text-bone">Concept store.</span> Jizzete is a design project. The lamps are our own designs, shown as 3D renders, and are not on sale yet.
         </p>
         <a :href="question" class="mt-2 inline-flex min-h-11 items-center text-bone text-link">WhatsApp {{ phone }}</a>
       </div>
