@@ -84,7 +84,10 @@ def bake_objects():
 
 def export(slug):
     stage.reset()
-    importlib.import_module(f"lamps.{slug}").build()
+    lamp = importlib.import_module(f"lamps.{slug}")
+    if slug == "igbin":
+        lamp.RIB_DEPTH = 0  # Its 1 mm ribs crumple when the mesh is reduced for a phone.
+    lamp.build()
     bpy.ops.object.select_all(action="DESELECT")
     for obj in bake_objects():
         obj.select_set(True)
