@@ -60,7 +60,7 @@ def tap_area(objects, camera):
     scene, graph = bpy.context.scene, bpy.context.evaluated_depsgraph_get()
     points = [world_to_camera_view(scene, camera, obj.matrix_world @ vertex.co)
               for obj in objects if not obj.name.startswith(("cable", "cord"))
-              for vertex in obj.evaluated_get(graph).to_mesh().vertices[::7]]
+              for vertex in list(obj.evaluated_get(graph).to_mesh().vertices)[::7]]
     left, right = min(p.x for p in points), max(p.x for p in points)
     bottom, top = min(p.y for p in points), max(p.y for p in points)
     box = {"x": left, "y": 1 - top, "width": right - left, "height": top - bottom}
